@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Claude + Photoshop AI Workshop | Design With Vibhu</title>
+<meta name="description" content="Full-day live practical masterclass with Vibhu Trivedi. Control Photoshop with Claude, extract 10–15 reels from a podcast, and master branding, media kits, Amazon listings and more. Sunday 27 December 2026, 11 AM onwards. ₹999 only." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Claude + Photoshop AI Workshop | Design With Vibhu" />
+<meta property="og:description" content="You relax, Claude does the work. Full-day live practical masterclass, Sunday 27 Dec 2026, 11 AM onwards. ₹999 only." />
+<meta property="og:image" content="assets/hero-highfive.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Claude + Photoshop AI Workshop | Design With Vibhu" />
+<meta name="twitter:description" content="You relax, Claude does the work. Sunday 27 Dec 2026, 11 AM onwards. ₹999 only." />
+<meta name="twitter:image" content="assets/hero-highfive.webp" />
+<!--
+  Images live in assets/. Fonts: Badrock (assets/BADROCK.woff2) for headings, system stacks for body.
+  All Enroll buttons (class "enroll-btn") open the Razorpay payment page.
+-->
+<style>
+  @font-face{font-family:"Badrock";src:url("assets/BADROCK.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+  :root{
+    --peach:#f6ece7; --peach-2:#fbf4f0; --ink:#17181c; --maroon:#3d0f16;
+    --red:#f43f4e; --orange:#ff5a1f;
+    --grad:linear-gradient(92deg,#f43f4e 0%,#ff4d2e 55%,#ff6a1a 100%);
+    --muted:#5c5a58; --line:rgba(23,24,28,.85); --radius:28px;
+    --shadow:0 18px 44px rgba(70,25,18,.10);
+    /* one type scale for the whole page; growth stops at a 1920px viewport */
+    --fs-xs:clamp(12px,calc(.25vw + 9.5px),14px); --fs-sm:clamp(14px,calc(.3vw + 10px),16px);
+    --fs-body:clamp(16px,calc(.4vw + 11px),19px); --fs-lead:clamp(18px,calc(.6vw + 12px),23px);
+    --fs-h4:clamp(24px,calc(1.4vw + 14px),40px); --fs-h3:clamp(34px,calc(3vw + 14px),68px);
+    --fs-h2:clamp(44px,calc(4.6vw + 14px),100px); --fs-h1:clamp(56px,calc(8vw + 14px),160px);
+    --fs-btn:clamp(26px,calc(1.6vw + 14px),44px);
+    --gutter:max(32px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+    --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --display:"Badrock",Impact,"Arial Narrow",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{
+    font-family:var(--body);background:var(--peach);color:var(--ink);
+    -webkit-font-smoothing:antialiased;overflow-x:clip;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  .wrap{margin:0 auto;padding:0 var(--gutter)}
+  .ico-arrow{width:1em;height:1em;display:inline-block;vertical-align:-.12em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .serif-accent{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:600;text-transform:none;letter-spacing:0}
+  .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:100}
+  .progress i{display:block;height:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(0)}
+  /* content is visible by default; reveal only enhances */
+  @supports (animation-timeline: view()){
+    [data-reveal]{animation:reveal-up linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+    @keyframes reveal-up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  }
+  .js-reveal [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1);transition-delay:var(--d,0s)}
+  .js-reveal [data-reveal].in{opacity:1;transform:none}
+
+  /* NAV: floating pill, logo | centred link track | Sunday date chip */
+  .nav-shell{position:sticky;top:12px;z-index:50;padding:12px var(--gutter) 0}
+  .nav{margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(16px,2.6vw,36px);background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,250,246,.84));backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(23,24,28,.08);border-radius:999px;padding:10px 12px 10px 22px;box-shadow:0 14px 40px rgba(70,30,18,.12),inset 0 1px 0 rgba(255,255,255,.9);transition:box-shadow .3s ease,background .3s ease}
+  .nav-shell.scrolled .nav{background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(255,250,246,.94));box-shadow:0 18px 48px rgba(70,30,18,.20),inset 0 1px 0 rgba(255,255,255,.95)}
+  .logo{display:flex;align-items:center;gap:16px;min-width:0}
+  .logo-mark{font-family:var(--display);font-size:clamp(22px,calc(1.2vw + 8px),30px);line-height:.9;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+  .logo-sub{display:flex;flex-direction:column;gap:3px;border-left:1.5px solid rgba(23,24,28,.16);padding-left:16px;line-height:1.15}
+  .logo-sub strong{font-weight:800;font-size:var(--fs-sm);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+  .logo-sub strong i{font-style:normal;color:var(--red)}
+  .logo-sub small{font-weight:600;font-size:var(--fs-xs);letter-spacing:.02em;color:var(--muted);white-space:nowrap}
+  .nav-links{justify-self:center;display:flex;align-items:center;gap:2px;background:rgba(23,24,28,.05);border:1px solid rgba(23,24,28,.05);border-radius:999px;padding:4px}
+  .nav-links a{font-weight:600;font-size:var(--fs-sm);color:#3d3b38;padding:9px 17px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap;transition:background .2s ease,color .2s ease,box-shadow .2s ease}
+  .nav-links a:hover{background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(70,30,18,.12)}
+  .nav-links a:focus-visible,.logo:focus-visible{outline:3px solid rgba(244,63,78,.55);outline-offset:2px}
+  .nav-cta{display:flex;align-items:center;justify-content:flex-end}
+  .nav-date{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.65);border:1px solid rgba(23,24,28,.10);border-radius:999px;padding:13px 22px;font-weight:700;font-size:var(--fs-sm);letter-spacing:.02em;color:var(--ink);white-space:nowrap;box-shadow:0 6px 18px rgba(70,30,18,.08)}
+  .nav-date .d-short{display:none}
+  /* phones show an Enroll button in place of the date chip */
+  .nav-enroll{display:none;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--grad);color:#fff;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+  .nav-enroll:active{transform:scale(.97)}
+  .nav-date .dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--grad);animation:nav-dot-pulse 2.2s ease-in-out infinite}
+  @keyframes nav-dot-pulse{0%,100%{box-shadow:0 0 0 0 rgba(244,63,78,.45)}55%{box-shadow:0 0 0 6px rgba(244,63,78,0)}}
+  section[id]{scroll-margin-top:112px}
+
+  /* BUTTONS: stroke with fill sweep */
+  .enroll-btn{position:relative;isolation:isolate;overflow:hidden;transition:color .25s ease,border-color .25s ease,transform .15s ease}
+  .enroll-btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--grad);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.22,.8,.3,1)}
+  .enroll-btn:hover::before,.enroll-btn:active::before{transform:scaleX(1)}
+  .enroll-btn:hover,.enroll-btn:active{color:#fff;-webkit-text-fill-color:#fff;border-color:transparent}
+  .enroll-btn:active{transform:scale(.97)}
+
+  /* HERO */
+  .hero{position:relative;padding-top:clamp(44px,6vw,84px)}
+  .hero::before{content:"";position:absolute;top:-40px;left:-10%;width:75%;height:560px;pointer-events:none;background:radial-gradient(closest-side,rgba(255,90,31,.28),rgba(244,63,78,.14) 55%,transparent 75%);filter:blur(10px)}
+  .hero>*{position:relative}
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,36px)}
+  .hero-kicker{display:flex;align-items:center;gap:14px;font-weight:700;font-size:var(--fs-lead);line-height:1.25}
+  .hero-kicker .badge svg{display:block}
+  .hero-kicker .badge{line-height:0;width:52px;height:52px;flex:0 0 52px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;color:var(--red);font-size:var(--fs-lead);animation:spin-slow 14s linear infinite}
+  @keyframes spin-slow{to{transform:rotate(360deg)}}
+  .hero-kicker em{font-style:normal;color:var(--red)}
+  .hero-proof{display:flex;align-items:center;gap:14px;font-weight:700;font-size:var(--fs-lead);line-height:1.25}
+  .hero-proof .big{font-family:var(--display);font-weight:400;letter-spacing:.01em;font-size:calc(var(--fs-lead) * 2.786);line-height:.7;color:var(--ink)}
+  /* trim both boxes to cap-top..baseline so they centre exactly; number cap (.7em) = 1.25 line + .7 cap of the text */
+  .hero-proof .big,.hero-proof .proof-text{text-box:trim-both cap alphabetic}
+  h1.hero-title{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:.92;font-size:clamp(48px,calc((100vw - 2 * var(--gutter)) / 4.95),360px);letter-spacing:.005em}
+  h1.hero-title{display:flex;justify-content:space-between;gap:.25em}
+  h1.hero-title .row{display:block;white-space:nowrap}
+  .hero-strip{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:2px solid var(--ink);margin-top:clamp(18px,2.6vw,30px);padding-top:16px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.02em;text-transform:uppercase;font-size:var(--fs-lead)}
+  .hero-strip b{color:var(--red);font-weight:800}
+  .hero-img{margin-top:clamp(22px,3vw,36px);border-radius:var(--radius);overflow:hidden}
+  .frame{overflow:hidden}
+  .frame img{width:100%;height:118%;object-fit:cover;will-change:transform}
+  .hero-img .frame{aspect-ratio:16/9}
+  .hero-img img{object-position:50% 38%}
+  .hero-cta{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,36px);flex-wrap:nowrap;padding:clamp(30px,4vw,48px) 0 0;text-align:center}
+  .hero-cta a{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-transform:uppercase;font-size:var(--fs-h3);line-height:1;padding:8px 4px;white-space:nowrap}
+  /* arrow points at whichever link is active: left to Enroll by default, swings right to View Topics */
+  .hero-cta .arrow{font-size:var(--fs-h4);display:inline-flex;transform:rotate(180deg);transition:transform .45s cubic-bezier(.34,1.4,.4,1),color .25s ease}
+  .hero-cta:has(.enroll-btn:hover,.enroll-btn:focus-visible) .arrow{transform:rotate(180deg) translateX(6px);color:var(--red)}
+  .hero-cta:has(.topics-link:hover,.topics-link:focus-visible) .arrow{transform:rotate(0deg);color:var(--red)}
+  /* text links: no border; hover runs a shimmering brand gradient through the letters */
+  .hero-cta a.enroll-btn{border:0;padding:8px 4px;overflow:visible}
+  .hero-cta a.enroll-btn::before{content:none}
+  .hero-cta a.topics-link{color:#5a5a5e}
+  .hero-cta a.enroll-btn,.hero-cta a:hover,.hero-cta a:focus-visible{
+    background-image:linear-gradient(90deg,#f43f4e,#ff6a1a,#ffb59d,#ff6a1a,#f43f4e);background-size:200% 100%;background-position:0 0;
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .hero-cta a.enroll-btn:hover,.hero-cta a:hover,.hero-cta a:focus-visible{animation:cta-shimmer 1.1s ease-in-out infinite alternate}
+  .hero-cta a.enroll-btn:hover{background-image:linear-gradient(90deg,#3d0f16,#f43f4e,#ff6a1a,#f43f4e,#3d0f16)}
+  .hero-cta a:focus-visible{outline:3px solid rgba(244,63,78,.45);outline-offset:4px;border-radius:8px}
+  @keyframes cta-shimmer{to{background-position:100% 0}}
+  .hero-sub{max-width:56em;text-wrap:balance;margin:26px auto 0;text-align:center;font-size:var(--fs-lead);font-weight:600;line-height:1.4}
+  /* hand-drawn oval around "relaxing", drawn in once on load */
+  .circled{position:relative;display:inline-block;margin:0 .32em}
+  .circled svg{position:absolute;inset:-.32em -.45em -.28em -.4em;width:calc(100% + .85em);height:calc(100% + .6em);overflow:visible;pointer-events:none}
+  .circled path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0}
+  html.gsap .circled path{stroke-dashoffset:1}
+  html.gsap .circled.is-drawn path{animation:draw-oval 1.1s cubic-bezier(.65,0,.35,1) .25s forwards}
+  .robot-break .circled path,.final .circled path{stroke-width:3.2}
+  .robot-break .circled{margin-left:0}
+  @keyframes draw-oval{to{stroke-dashoffset:0}}
+  .hero-sub .serif-accent{color:var(--red);font-size:1.12em}
+  .countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:38px}
+  .countdown .cell{background:var(--ink);color:#fff;border-radius:18px;min-width:92px;padding:16px 10px 12px;text-align:center}
+  .countdown .num{font-family:var(--display);font-weight:400;letter-spacing:.02em;font-size:var(--fs-h3);line-height:1}
+  .countdown .lab{font-size:var(--fs-xs);font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#ffb59d;margin-top:6px}
+  /* hero: box row and note share one width (the note's), boxes stretch to fill it */
+  .countdown-wrap{width:fit-content;max-width:100%;margin:38px auto 0}
+  .countdown-wrap .countdown{display:grid;grid-template-columns:repeat(4,1fr);margin-top:0}
+  .countdown-wrap .cell{min-width:0}
+  @media (min-width:641px){.countdown-wrap .countdown-note{white-space:nowrap}}
+  .countdown-note{text-align:center;margin-top:14px;font-weight:700;color:var(--muted);font-size:var(--fs-sm)}
+
+  /* MARQUEE */
+  .marquee{overflow:hidden;margin:0 var(--gutter);padding:clamp(48px,7vw,90px) 0 10px;white-space:nowrap}
+  .marquee-track{display:inline-block;animation:scroll 26s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee span{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-transform:uppercase;font-size:var(--fs-h1);line-height:1}
+  .marquee .spark{display:inline-block;width:.42em;height:.42em;margin:0 .32em;vertical-align:.14em;fill:var(--red)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* SECTION HEADS */
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px 48px;flex-wrap:wrap;border-top:2px solid currentColor;padding-top:clamp(28px,3vw,48px)}
+  .sec-head h2{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:.98;font-size:var(--fs-h2)}
+  .sec-head h2 .serif-accent{color:var(--red)}
+  .sec-head h2 .serif-accent,.robot-break h2 .serif-accent,.final h2 .serif-accent{font-size:.8em}
+  .sec-head .side{flex:0 1 560px;font-size:var(--fs-body);font-weight:500;line-height:1.5;color:var(--muted)}
+  .black .sec-head .side{color:#cfc8c2}
+  .sec-meta{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;border-top:2px solid currentColor;margin-top:clamp(28px,3vw,40px);padding-top:16px;font-size:var(--fs-sm);font-weight:700}
+
+  /* TOPICS */
+  .black{background:var(--ink);color:#f7efe9;margin:clamp(30px,4vw,56px) 0 0;padding:clamp(52px,7vw,96px) 0 clamp(52px,7vw,88px)}
+  .feature-img{margin-top:clamp(28px,4vw,44px);border-radius:var(--radius);overflow:hidden}
+  .feature-img .frame{aspect-ratio:16/9}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px;align-items:stretch}
+  .card{background:#fff;color:var(--ink);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(247,239,233,.14);box-shadow:0 22px 50px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.22,.8,.3,1),box-shadow .35s ease}
+  .card:hover{transform:translateY(-6px);box-shadow:0 32px 64px rgba(0,0,0,.45)}
+  .card .imgwrap{overflow:hidden}
+  .card img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform 1s cubic-bezier(.22,.8,.3,1)}
+  .card:hover img{transform:scale(1.06)}
+  .card-body{position:relative;padding:clamp(24px,2.2vw,36px);display:flex;flex-direction:column;gap:12px;flex:1}
+  /* number sits above the title as a small red label; title gets the big size */
+  .card h3{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-transform:uppercase;font-size:clamp(30px,calc(2vw + 12px),52px);line-height:.98}
+  /* big outlined number anchors the card's top-right corner */
+  .card h3{padding-right:clamp(64px,6vw,110px)}
+  .card h3 .no{position:absolute;top:clamp(18px,1.8vw,30px);right:clamp(24px,2.2vw,36px);font-size:clamp(64px,calc(4vw + 20px),110px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--red);letter-spacing:.02em}
+  .card-body>div{display:flex;flex-direction:column;flex:1}
+  .card p{color:var(--muted);font-weight:500;font-size:var(--fs-sm);line-height:1.55}
+  /* tags pinned to the card foot so they line up across cards in a row */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:20px}
+  .card .chips{border-top:1px solid rgba(23,24,28,.1);padding-top:18px}
+  .card-body>div>p{margin-bottom:22px}
+  .chips li{list-style:none;background:var(--peach);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:var(--fs-xs);font-weight:700}
+
+  /* AGENDA */
+  .agenda{padding-top:clamp(56px,6vw,96px)}
+  /* AGENDA TIMELINE: one rail down the centre. Left: time + title (right-aligned). Right: description + duration.
+     The rail fills with scroll; each dot lights when the fill reaches it (both keyed to the same 60% viewport line). */
+  .timeline{position:relative;margin-top:clamp(24px,3vw,48px);--t:calc(var(--fs-h4) * 1.3)}
+  .timeline ol{list-style:none}
+  .tl-rail{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:rgba(23,24,28,.14);border-radius:2px}
+  .tl-progress{position:absolute;inset:0;background:linear-gradient(180deg,#f43f4e,#ff6a1a);transform:scaleY(0);transform-origin:50% 0;border-radius:2px}
+  .tl-item{display:grid;grid-template-columns:1fr clamp(56px,6vw,96px) 1fr;align-items:start;padding:clamp(22px,2.4vw,34px) 0}
+  .tl-left{text-align:right}
+  .tl-time{display:flex;justify-content:flex-end;align-items:baseline;gap:6px;white-space:nowrap}
+  .tl-time .t{font-family:var(--display);font-size:var(--t);line-height:1;transition:color .35s ease}
+  .tl-time .ap{font-size:var(--fs-xs);font-weight:800;letter-spacing:.08em;color:var(--muted)}
+  .tl-left h3{margin-top:10px;font-family:var(--display);font-weight:400;letter-spacing:.01em;text-transform:uppercase;font-size:calc(var(--fs-h4) * 1.4);line-height:1}
+  .tl-dot{justify-self:center;position:relative;z-index:1;width:18px;height:18px;margin-top:calc(var(--t) / 2 - 9px);border-radius:50%;background:var(--peach);border:2px solid rgba(23,24,28,.3);transition:background .35s ease,border-color .35s ease,box-shadow .35s ease,transform .35s cubic-bezier(.34,1.5,.5,1)}
+  .tl-right{padding-top:calc(var(--t) / 2 - .8em)}
+  .tl-right p{max-width:46ch;color:var(--muted);font-weight:500;font-size:var(--fs-body);line-height:1.55}
+  .tl-right .dur{display:inline-block;margin-top:12px;background:var(--peach-2);border-radius:999px;padding:6px 14px;font-size:var(--fs-xs);font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .tl-item.is-on .tl-dot{background:var(--red);border-color:var(--red);box-shadow:0 0 0 7px rgba(244,63,78,.16);transform:scale(1.1)}
+  .tl-item.is-on .tl-time .t{color:var(--red)}
+  .tl-item:hover .tl-dot{transform:scale(1.25)}
+  .agenda-note{margin-top:18px;text-align:center;font-size:var(--fs-sm);font-weight:600;color:var(--muted)}
+
+  /* ROBOT BREAK */
+  .robot-break{margin:clamp(56px,7vw,92px) 0 0;background:linear-gradient(120deg,var(--maroon),#57121c 55%,#7a1a1a);color:#f7efe9;overflow:hidden}
+  .robot-break .inner{margin:0 auto;justify-content:center;padding:clamp(40px,5vw,64px) var(--gutter);display:flex;align-items:center;gap:clamp(20px,4vw,56px);flex-wrap:wrap}
+  .robot-break .bot-slot{width:clamp(170px,22vw,270px);flex:0 0 auto;animation:bot-bob 3.2s ease-in-out infinite}
+  .robot-break .bot-slot img{width:100%;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45))}
+  .robot-break h2{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:1;font-size:var(--fs-h3)}
+  .robot-break h2 .serif-accent{color:#ffb59d}
+  /* heading on two lines; paragraph measure (in em, so it scales with the text) set for two lines on desktop */
+  .bot-copy{min-width:0}
+  @media (min-width:901px){.robot-break p{max-width:54em;text-wrap:balance}}
+  .robot-break p{margin-top:14px;font-size:var(--fs-body);line-height:1.55;color:#e8d9d2;font-weight:500}
+  @keyframes bot-bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+
+  /* BONUS BENTO */
+  .extra{padding-top:clamp(56px,6vw,96px)}
+  .extra-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+  .extra-item{background:var(--peach-2);border:1.5px solid rgba(23,24,28,.12);border-radius:22px;padding:28px;display:flex;gap:20px;align-items:flex-start;position:relative}
+  /* hover: a red border draws itself in from the top-left corner (no lift, no shadow) */
+  .extra-item::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;border:1.5px solid var(--red);pointer-events:none;clip-path:inset(0 100% 100% 0 round 22px);transition:clip-path .6s cubic-bezier(.65,0,.35,1)}
+  .extra-item:hover::after{clip-path:inset(0 0 0 0 round 22px)}
+  .extra-item.wide::after{border-color:#ffb59d}
+  .extra-item.wide{grid-column:span 2;background:var(--ink);color:#f7efe9;border-color:transparent}
+  .extra-item.wide p{color:#cfc8c2}
+  /* icon pinned top-right; text keeps clear of it */
+  .extra-item .icon{position:absolute;top:24px;right:24px;width:44px;height:44px;display:grid;place-items:center;color:var(--red)}
+  .extra-item h3{padding-right:56px}
+  .extra-item.wide .icon{color:#ffb59d}
+  .extra-item .icon svg{width:40px;height:40px}
+  /* hover: icon pops with a little tilt while its strokes redraw */
+  .extra-item .icon svg *{stroke-dasharray:1;stroke-dashoffset:0}
+  .extra-item:hover .icon svg{animation:icon-pop .6s cubic-bezier(.34,1.56,.64,1)}
+  .extra-item:hover .icon svg *{animation:icon-draw .8s cubic-bezier(.65,0,.35,1)}
+  @keyframes icon-pop{0%{transform:none}40%{transform:scale(1.18) rotate(-10deg)}70%{transform:scale(.96) rotate(4deg)}100%{transform:none}}
+  @keyframes icon-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  .extra-item h3{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-transform:uppercase;font-size:calc(var(--fs-h4) * 1.25);line-height:1}
+  .extra-item h3 .no{color:var(--red);font-size:.55em;vertical-align:.55em;margin-right:8px}
+  .extra-item.wide h3 .no{color:#ffb59d}
+  .extra-item p{margin-top:8px;color:var(--muted);font-weight:500;font-size:var(--fs-body);line-height:1.55}
+
+  /* MENTOR */
+  .mentor{padding-top:clamp(56px,6vw,96px)}
+  .mentor-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);margin-top:44px;align-items:center}
+  .mentor-grid>*,.cards>*,.price-card>*{min-width:0}
+  .mentor-img{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .mentor-img .frame{aspect-ratio:4/3}
+  .mentor-img img{object-position:56% 28%}
+  .mentor-copy h3{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-transform:uppercase;font-size:var(--fs-h2);line-height:1}
+  .mentor-copy p{margin-top:20px;font-size:var(--fs-body);line-height:1.6;color:#3d3b38;font-weight:500}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+  .stat{min-width:0;overflow-wrap:anywhere;background:var(--peach-2);border:1.5px solid rgba(23,24,28,.12);border-radius:20px;padding:22px 18px;transition:transform .3s ease,border-color .3s ease}
+  .stat:hover{transform:translateY(-4px);border-color:rgba(244,63,78,.5)}
+  .stat .v{font-family:var(--display);font-weight:400;letter-spacing:.01em;font-size:var(--fs-h3);line-height:1}
+  .stat .k{margin-top:8px;font-size:var(--fs-xs);font-weight:700;color:var(--muted);line-height:1.4}
+
+  /* PRICING */
+  .pricing{padding-top:clamp(56px,6vw,96px)}
+  .price-card{background:var(--ink);color:#f7efe9;border-radius:clamp(28px,4vw,44px);padding:clamp(40px,6vw,76px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(32px,5vw,80px);margin-top:44px;box-shadow:0 30px 70px rgba(30,8,8,.28)}
+  .price-card .tag{display:inline-block;background:var(--grad);color:#fff;font-weight:800;font-size:var(--fs-xs);letter-spacing:.05em;text-transform:uppercase;padding:9px 18px;border-radius:999px}
+  .price{font-family:var(--display);font-weight:400;letter-spacing:.01em;font-size:clamp(84px,11vw,211.2px);line-height:1;margin-top:22px}
+  .price small{font-size:.32em;color:#ffb59d}
+  .price-note{margin-top:14px;font-size:var(--fs-body);color:#cfc8c2;font-weight:500;line-height:1.55;max-width:460px}
+  .includes{list-style:none;display:grid;gap:0;align-content:start}
+  .includes li{display:flex;gap:14px;align-items:flex-start;padding:17px 2px;border-bottom:1.5px solid rgba(247,239,233,.16);font-size:var(--fs-body);font-weight:600;line-height:1.45}
+  .includes li:first-child{padding-top:4px}
+  .includes .tick{color:var(--orange);font-weight:900;flex:0 0 auto}
+  .enroll-big{max-width:100%;display:inline-flex;align-items:center;justify-content:center;gap:12px;background:transparent;color:var(--red);border:2.5px solid var(--red);font-family:var(--display);font-weight:400;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;font-size:var(--fs-btn);padding:18px 42px;border-radius:999px;margin-top:34px;min-height:64px}
+  .price-card .enroll-big{color:#fff;border-color:rgba(255,255,255,.9)}
+  .seats-note{margin-top:16px;font-weight:700;color:#ffb59d;font-size:var(--fs-sm)}
+  .enroll-row{display:flex;align-items:flex-end;gap:6px;margin-top:34px}
+  .enroll-row .enroll-big{margin-top:0}
+  .enroll-row .bot-point{width:clamp(96px,11vw,132px);flex:0 0 auto;margin-bottom:-6px;animation:bot-bob 3.4s ease-in-out infinite;pointer-events:none}
+
+  /* FAQ */
+  .faq{padding-top:clamp(56px,6vw,96px)}
+  .faq-list{margin:20px auto 0;max-width:960px}
+  details{position:relative;border-bottom:1.5px solid rgba(23,24,28,.18)}
+  /* red rule sweeps across the divider on hover / while open */
+  details::after{content:"";position:absolute;left:0;right:0;bottom:-1.5px;height:1.5px;background:var(--grad);transform:scaleX(0);transform-origin:0 50%;transition:transform .55s cubic-bezier(.65,0,.35,1)}
+  details:hover::after,details[open]::after{transform:scaleX(1)}
+  /* smooth open/close where supported (Chrome 131+); elsewhere it simply toggles */
+  details{interpolate-size:allow-keywords}
+  details::details-content{height:0;overflow:clip;transition:height .45s cubic-bezier(.22,.8,.3,1),content-visibility .45s allow-discrete}
+  details[open]::details-content{height:auto}
+  summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px 6px;font-weight:700;font-size:var(--fs-lead);min-height:44px;transition:color .25s ease,padding-left .35s cubic-bezier(.22,.8,.3,1)}
+  summary:hover{color:var(--red);padding-left:16px}
+  summary::-webkit-details-marker{display:none}
+  /* plus sits in a ring: ring fills red and the plus turns into a cross when open */
+  summary .plus{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(244,63,78,.4);font-family:var(--body);font-weight:300;color:var(--red);font-size:calc(var(--fs-lead) * 1.2);line-height:1;transition:transform .45s cubic-bezier(.34,1.5,.5,1),background .3s ease,color .3s ease,border-color .3s ease;flex:0 0 auto}
+  summary:hover .plus{transform:rotate(90deg);border-color:var(--red)}
+  summary .plus svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+  details[open] summary .plus{transform:rotate(135deg);background:var(--red);border-color:var(--red);color:#fff}
+  details[open] p{opacity:1;transform:none}
+  details p{opacity:0;transform:translateY(-8px);transition:opacity .4s ease .1s,transform .45s cubic-bezier(.22,.8,.3,1) .1s;padding:0 6px 30px;color:var(--muted);font-size:var(--fs-body);line-height:1.65;font-weight:500;max-width:860px}
+
+  /* FINAL CTA */
+  .final{padding-top:clamp(70px,9vw,120px)}
+  .final{padding-left:0;padding-right:0}
+  .final-panel{position:relative;text-align:center;color:#f7efe9;background:radial-gradient(120% 160% at 50% -20%,#7a1a1a 0%,var(--maroon) 45%,var(--ink) 100%);padding:clamp(56px,8vw,96px) var(--gutter) clamp(48px,6vw,76px)}
+  .final-panel .bot-peek{position:absolute;top:-70px;right:clamp(8px,6vw,90px);width:clamp(120px,15vw,180px);animation:bot-bob 3.6s ease-in-out infinite;pointer-events:none}
+  .final-panel .bot-peek img{width:100%;filter:drop-shadow(0 16px 24px rgba(0,0,0,.45))}
+  .final h2{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:.95;font-size:var(--fs-h1)}
+  .final h2 .serif-accent{color:#ffb59d}
+  .final p{margin:24px auto 0;max-width:720px;font-size:var(--fs-lead);font-weight:600;line-height:1.5;color:#e8d9d2}
+  .final .countdown .cell{background:rgba(247,239,233,.1);border:1.5px solid rgba(247,239,233,.22)}
+  .final .enroll-big{color:#fff;border-color:#ffb59d;font-size:var(--fs-btn);padding:20px 54px}
+
+  /* ENROLL POPUP: slides up on page load, big interactive robot seated in the card, ₹999 beside it */
+  .enroll-popup{position:fixed;left:0;right:0;margin:0 auto;width:min(660px,calc(100% - 24px));z-index:65;
+    bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translateY(calc(100% + 110px));opacity:0;visibility:hidden;pointer-events:none;
+    transition:transform .65s cubic-bezier(.34,1.3,.4,1),opacity .4s ease,visibility 0s linear .65s}
+  .enroll-popup.show{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:transform .65s cubic-bezier(.34,1.3,.4,1),opacity .4s ease}
+  .enroll-popup.away,.enroll-popup.dismissed{transform:translateY(calc(100% + 110px));opacity:0;visibility:hidden;pointer-events:none}
+  .enroll-popup .pop-box{position:relative;display:flex;align-items:center;gap:18px;background:rgba(23,24,28,.97);backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(247,239,233,.14);border-radius:22px;padding:12px 18px 12px 160px;box-shadow:0 24px 54px rgba(30,10,5,.42)}
+  /* robot sits fully in the card: tracks inside the box, a little above its bottom edge */
+  .enroll-popup .pop-bot-wrap{position:absolute;left:8px;bottom:calc(100% - 58px);width:150px;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 92%;transition:transform .35s cubic-bezier(.22,.8,.3,1)}
+  .enroll-popup .pop-bot-wrap:focus-visible{outline:3px solid #ffb59d;outline-offset:4px;border-radius:18px}
+  .enroll-popup .pop-bot{display:block;width:100%;height:auto;transform-origin:50% 92%;animation:pop-bot-look 5.2s ease-in-out infinite;filter:drop-shadow(0 14px 20px rgba(40,15,5,.40))}
+  /* bob + tilt left, then right toward the ₹999, like it is looking around */
+  @keyframes pop-bot-look{
+    0%,100%{transform:translateY(0) rotate(0deg)}
+    14%{transform:translateY(-5px) rotate(-4.5deg) translateX(-4px)}
+    30%{transform:translateY(-2px) rotate(-1deg)}
+    48%{transform:translateY(-6px) rotate(4.5deg) translateX(5px)}
+    66%{transform:translateY(-2px) rotate(1.5deg)}
+    82%{transform:translateY(-4px) rotate(-2.5deg) translateX(-2px)}
+  }
+  .enroll-popup .pop-bot-wrap.hop .pop-bot{animation:pop-bot-hop .6s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes pop-bot-hop{0%{transform:translateY(0) rotate(0)}38%{transform:translateY(-22px) rotate(-4deg)}62%{transform:translateY(-8px) rotate(3deg)}100%{transform:translateY(0) rotate(0)}}
+  .enroll-popup .pop-bubble{position:absolute;left:84px;bottom:calc(100% - 6px);width:max-content;max-width:215px;background:#fff;color:var(--ink);font-weight:700;font-size:14.5px;line-height:1.35;padding:12px 16px;border-radius:18px 18px 18px 4px;box-shadow:0 14px 34px rgba(60,25,15,.28);opacity:0;transform:translateY(8px) scale(.94);transform-origin:0 100%;transition:opacity .35s ease,transform .35s cubic-bezier(.34,1.4,.4,1);pointer-events:none}
+  .enroll-popup .pop-bot-wrap.talking .pop-bubble{opacity:1;transform:none}
+  .enroll-popup .pop-text{min-width:0}
+  .enroll-popup .amt{display:flex;align-items:baseline;gap:2px;margin-top:0;font-family:var(--display);font-weight:400;letter-spacing:.01em;font-size:46px;line-height:.85;white-space:nowrap}
+  /* Badrock has no rupee sign: set it in the body face, sized to the digits' cap height */
+  .enroll-popup .amt .cur{font-family:var(--body);font-weight:700;font-size:.62em;align-self:flex-start;margin-top:.02em}
+  .enroll-popup .amt small{margin-left:8px;font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:.02em;color:#a9a19b}
+  .enroll-popup .when{margin-top:6px;white-space:nowrap;font-size:13px;font-weight:600;color:#cfc8c2;line-height:1.35}
+  .enroll-popup a.pop-enroll{margin-left:auto;flex:0 0 auto;background:transparent;color:#fff;border:2.5px solid #ffb59d;white-space:nowrap;font-family:var(--body);font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:14px;padding:11px 22px;border-radius:999px;min-height:46px;display:inline-flex;align-items:center}
+  .enroll-popup .pop-close{position:absolute;top:-12px;right:-6px;width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(247,239,233,.35);background:#2a2b31;color:#f7efe9;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 20px rgba(30,10,5,.35);transition:background .2s ease,transform .15s ease;z-index:3}
+  .enroll-popup .pop-close:hover{background:var(--red)}
+  .enroll-popup .pop-close:active{transform:scale(.92)}
+
+  @media (max-width:1280px){
+    .nav-date{padding:12px 18px;font-size:clamp(13.5px,0.938vw,18px)}
+    .nav-links a{padding:9px 14px}
+  }
+  @media (max-width:1080px){
+    .nav-links a.hide-md{display:none}
+    .logo-sub small{display:none}
+  }
+  @media (max-width:900px){
+    .cards{grid-template-columns:1fr}
+    .mentor-grid,.price-card{grid-template-columns:1fr}
+    .mentor-img{max-width:560px;margin:0 auto}
+    .nav{grid-template-columns:auto 1fr auto;gap:12px;padding:8px 10px 8px 16px}
+    .nav-links{display:none}
+    .nav-date{padding:11px 18px;font-size:clamp(13px,0.903vw,17.3px)}
+    .enroll-popup .pop-box{gap:8px;padding:14px 12px 14px 108px;border-radius:20px}
+    .enroll-popup .pop-bot-wrap{left:4px;width:112px;bottom:calc(100% - 44px)}
+    .enroll-popup .pop-bubble{left:52px;bottom:calc(100% - 2px);max-width:180px;font-size:13px;padding:10px 13px}
+    .enroll-popup .amt{font-size:32px;margin-top:0}
+    .enroll-popup .when-more{display:none}
+    .enroll-popup .when{font-size:11px;margin-top:4px;white-space:nowrap}
+        .enroll-popup a.pop-enroll{font-size:12.5px;padding:10px 14px;min-height:48px}
+    .tl-rail{left:17px}
+    .tl-item{grid-template-columns:34px 1fr;grid-template-areas:"dot left" ". right";column-gap:12px}
+    .tl-dot{grid-area:dot;justify-self:center}
+    .tl-left{grid-area:left;text-align:left}
+    .tl-time{justify-content:flex-start}
+    .tl-right{grid-area:right;padding-top:10px}
+    .card-body{grid-template-columns:1fr;gap:12px}
+    .hero-proof{display:none}
+    .stats{grid-template-columns:repeat(3,1fr);gap:10px}
+    .stat{padding:16px 12px}
+    .stat{overflow-wrap:normal}
+    .extra-grid{grid-template-columns:1fr}
+    .extra-item.wide{grid-column:span 1}
+  }
+  @media (max-width:430px){
+    .nav{gap:10px;padding:7px 8px 7px 14px}
+    .nav-date{padding:10px 16px;font-size:clamp(12.5px,0.868vw,16.7px);gap:8px}
+  }
+  @media (max-width:640px){
+    /* nav: same 8px inset on every side; logo text sits 12px further in so it clears the pill's curve */
+    .nav{display:flex;justify-content:space-between;padding:8px}
+    .logo-mark{padding-left:12px}
+    .hero-kicker{font-size:15px;gap:12px}
+    .hero-kicker .badge{width:40px;height:40px;flex-basis:40px}
+    /* both countdowns: four equal boxes on one row */
+    .countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .countdown .cell{min-width:0;padding:14px 6px 10px}
+    .extra-item{padding:22px}
+    .extra-item .icon{top:20px;right:20px;width:28px;height:28px}
+    .extra-item .icon svg{width:26px;height:26px}
+    .extra-item h3{padding-right:40px}
+    .nav-date{display:none}
+    .nav-enroll{display:inline-flex}
+    /* stats: one per row, figure left and label right */
+    .stats{grid-template-columns:1fr;gap:10px}
+    .stat{display:grid;grid-template-columns:7.5rem 1fr;align-items:center;gap:14px;padding:14px 18px}
+    .stat .k{margin-top:0;font-size:var(--fs-sm)}
+    .logo{gap:0}
+    .logo-sub{display:none}
+    .nav-date .d-full{display:none}
+    .nav-date .d-short{display:inline}
+    .hero-img .frame{aspect-ratio:4/3}
+    .hero-img img{object-position:52% 30%}
+    .hero-cta{gap:7px}
+    .hero-cta a{font-size:clamp(30px,9vw,40px)}
+    .hero-strip{justify-content:center;text-align:center;gap:6px 18px}
+    .robot-break .inner{text-align:center}
+    .hero-cta .arrow{font-size:clamp(16px,1.111vw,21.3px)}
+    .countdown .cell{min-width:74px}
+    .countdown .num{font-size:44px}
+    .final .enroll-big,.price-card .enroll-big{padding:14px 28px;font-size:30px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .circled path,html.gsap .circled path{animation:none;stroke-dashoffset:0}
+    .hero-cta a{animation:none!important}
+    .hero-cta .arrow{transition:none}
+    html{scroll-behavior:auto}
+    [data-reveal]{opacity:1;transform:none;transition:none;animation:none}
+    .marquee-track,.hero-kicker .badge,.robot-break .bot-slot,.final-panel .bot-peek,.enroll-popup .pop-bot,.enroll-popup .pop-bot-wrap.hop .pop-bot,.nav-date .dot{animation:none}
+    .nav,.nav-links a{transition:none}
+    .enroll-popup{transition:none}
+    .card,.extra-item,.stat,.card img,.enroll-popup .pop-bot-wrap,.enroll-popup .pop-bubble{transition:none}
+    .card:hover,.stat:hover{transform:none}
+    .extra-item::after{transition:none}
+    details::after,details::details-content,summary,summary .plus,details p{transition:none}
+    summary:hover{padding-left:6px}
+    .extra-item:hover .icon svg,.extra-item:hover .icon svg *{animation:none}
+    .card:hover img{transform:none}
+  }
+  /* GSAP owns reveals when it loads; Lenis owns smooth scrolling */
+  html.gsap [data-reveal]{animation:none}
+  html.lenis,html.lenis body{height:auto}
+  html.lenis{scroll-behavior:auto}
+  .lenis.lenis-stopped{overflow:hidden}
+  h1.hero-title .row{will-change:transform}
+  /* CUSTOM CURSOR (fine pointers only, added by JS) */
+  .cursor-dot,.cursor-ring{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .25s ease}
+  .cursor-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--red)}
+  .cursor-ring{width:40px;height:40px;margin:-20px 0 0 -20px;border:1.5px solid var(--red);display:grid;place-items:center;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;transition:opacity .25s ease,background .25s ease,border-color .25s ease}
+  html.has-cursor,html.has-cursor *{cursor:none!important}
+  html.has-cursor.cursor-on .cursor-dot,html.has-cursor.cursor-on .cursor-ring{opacity:1}
+  .cursor-ring.is-link{background:rgba(244,63,78,.14);border-color:transparent}
+  .cursor-ring.is-down{background:rgba(244,63,78,.3)}
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<div class="nav-shell">
+  <nav class="nav">
+    <a class="logo" href="#top" aria-label="Design With Vibhu x Claude Workshop">
+      <span class="logo-mark">Design With Vibhu</span>
+      <span class="logo-sub"><strong><i>&times;</i> Claude Workshop</strong><small>Full-Day Live Masterclass</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#topics">Topics</a>
+      <a href="#agenda">Agenda</a>
+      <a class="hide-md" href="#extra">Bonus</a>
+      <a class="hide-md" href="#mentor">Mentor</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a class="nav-enroll" href="https://rzp.io/rzp/5mVC73af" target="_blank" rel="noopener">Enroll Now</a>
+      <span class="nav-date"><span class="dot" aria-hidden="true"></span><span class="d-full">Sunday</span><span class="d-short">Sun</span>&nbsp;27 Dec<span class="nav-date-time">&nbsp;· 11 AM</span></span>
+    </div>
+  </nav>
+</div>
+
+<main id="top">
+
+  <header class="hero wrap">
+    <div class="hero-top" data-reveal>
+      <div class="hero-kicker">
+        <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></span>
+        <span>You relax, <em>Claude</em> does the work<br>Full-Day Practical AI Workshop</span>
+      </div>
+      <div class="hero-proof">
+        <span class="big">5,000+</span>
+        <span class="proof-text">Students Already Trained<br>by Vibhu Trivedi · @designwithvibhu</span>
+      </div>
+    </div>
+
+    <h1 class="hero-title" data-reveal>
+      <span class="row">Claude +</span>
+      <span class="row grad-text">Photoshop</span>
+    </h1>
+
+    <div class="hero-strip" data-reveal>
+      <span>Sunday · <b>27 Dec 2026</b></span>
+      <span>Live · <b>11 AM to Evening</b></span>
+      <span>Full-Day Masterclass</span>
+    </div>
+
+    <figure class="hero-img" data-reveal>
+      <div class="frame"><img src="assets/hero-highfive.webp" fetchpriority="high" decoding="async" alt="Vibhu Trivedi in a black outfit seated in a deep maroon studio with red-orange lighting, high-fiving his cute boxy yellow tracked robot buddy" /></div>
+    </figure>
+
+    <div class="hero-cta">
+      <a class="enroll-btn" href="https://rzp.io/rzp/5mVC73af" target="_blank" rel="noopener">Enroll Now</a>
+      <span class="arrow"><svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></span>
+      <a class="topics-link" href="#topics">View Topics</a>
+    </div>
+
+    <p class="hero-sub" data-reveal>Imagine <span class="serif-accent circled">relaxing<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M170 9C128-1 52 0 20 17-4 30 10 52 74 56c62 4 118-4 120-26 1-17-36-25-88-24"/></svg></span> while Claude handles your Photoshop work, reels, branding and client projects in the background. One designer, with the output of an entire studio. More work, more clients and more income in less time, that is the system you will learn, step by step, in this full-day live workshop. No theory-only sessions: everything is taught live and hands-on.</p>
+
+    <div class="countdown-wrap" data-reveal>
+    <div class="countdown" aria-label="Workshop countdown">
+      <div class="cell"><div class="num cd-d">–</div><div class="lab">Days</div></div>
+      <div class="cell"><div class="num cd-h">–</div><div class="lab">Hours</div></div>
+      <div class="cell"><div class="num cd-m">–</div><div class="lab">Minutes</div></div>
+      <div class="cell"><div class="num cd-s">–</div><div class="lab">Seconds</div></div>
+    </div>
+    <p class="countdown-note">Seats are limited. Enrollment closes as soon as the batch is full.</p>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Live Practical<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></span><span>You Relax, AI Does the Work<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></span><span>One Designer = Full Studio<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></span><span>₹999 Only<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></span><span>Live Practical<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></span><span>You Relax, AI Does the Work<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></span><span>One Designer = Full Studio<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></span><span>₹999 Only<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></span>
+    </div>
+  </div>
+
+  <section class="black" id="topics">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2>Everything you'll<br><span class="serif-accent">create</span> in one day.</h2>
+        <p class="side">Four core workflows, each taught live: Photoshop automation, podcast reels, branding and fast client deliverables. Everything built on screen, you build alongside.</p>
+      </div>
+      <div class="sec-meta" data-reveal><span>(1)</span><span>What you'll learn</span></div>
+
+      <figure class="feature-img" data-reveal>
+        <div class="frame"><img src="assets/office-clones.webp" loading="lazy" decoding="async" alt="Vibhu Trivedi relaxing in a leather office chair with his feet on the desk while a full office of his clones works at computers behind him and one reports that the task is done" /></div>
+      </figure>
+
+      <div class="cards">
+        <article class="card" data-reveal>
+          <div class="imgwrap"><img src="assets/family-photoshop.webp" loading="lazy" decoding="async" alt="A laptop in the foreground running Adobe Photoshop with Claude AI completing a birthday design, while Vibhu celebrates his daughter's birthday with his family in the background" /></div>
+          <div class="card-body">
+            <h3><span class="no">01</span> Control Photoshop with Claude</h3>
+            <div>
+              <p>Connect Claude to Photoshop and automate real design tasks, without spending hours on manual work.</p>
+              <ul class="chips"><li>Photoshop</li><li>Claude AI</li><li>Automation</li></ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-reveal style="--d:.08s">
+          <div class="imgwrap"><img src="assets/reels-robot-vibhu.webp" loading="lazy" decoding="async" alt="Vibhu Trivedi sleeping peacefully in bed at night while a cute boxy yellow tracked robot with binocular eyes sits at a desk behind him, editing podcast reels on a large monitor" /></div>
+          <div class="card-body">
+            <h3><span class="no">02</span> 10–15 Reels from One Podcast</h3>
+            <div>
+              <p>Learn how to extract 10–15 viral-ready reel cuts from a single long podcast video with Claude.</p>
+              <ul class="chips"><li>Reel Cuts</li><li>Video Editing</li><li>Content</li></ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-reveal>
+          <div class="imgwrap"><img src="assets/branding-desktop.webp" loading="lazy" decoding="async" alt="Vibhu Trivedi relaxing in a recliner scrolling his phone while a full desktop setup beside him produces floating branding pages, logo boards and social media layouts in red and orange" /></div>
+          <div class="card-body">
+            <h3><span class="no">03</span> Branding &amp; Social Posts</h3>
+            <div>
+              <p>Branding, social media posts and banners: a complete creative workflow with Claude, at remarkable speed.</p>
+              <ul class="chips"><li>Branding</li><li>Social Media</li><li>Banners</li></ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-reveal style="--d:.08s">
+          <div class="imgwrap"><img src="assets/money-tycoon.webp" loading="lazy" decoding="async" alt="Vibhu Trivedi in a black suit working calmly on a laptop and phone at a desk surrounded by towering stacks of Indian currency bundles" /></div>
+          <div class="card-body">
+            <h3><span class="no">04</span> Client Work, Super Fast</h3>
+            <div>
+              <p>Media kits, invoices, documents and Amazon listing content: client deliverables in minutes, not hours. You relax; the deliverable arrives ready.</p>
+              <ul class="chips"><li>Media Kit</li><li>Invoices</li><li>Amazon Listings</li></ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="agenda wrap" id="agenda">
+    <div class="sec-head" data-reveal>
+      <h2>Full-day agenda</h2>
+      <p class="side">From 11 AM to evening, every topic with a live demonstration. Whatever is built on screen, you will be able to build on your own system.</p>
+    </div>
+    <div class="sec-meta" data-reveal><span>(2)</span><span>Session by session</span></div>
+
+    <div class="timeline">
+      <div class="tl-rail" aria-hidden="true"><span class="tl-progress"></span></div>
+      <ol>
+        <li class="tl-item" data-reveal>
+          <div class="tl-left"><div class="tl-time"><span class="t">11:00</span><span class="ap">AM</span></div><h3>Photoshop × Claude</h3></div>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-right"><p>Control Photoshop with Claude, from setup to real design tasks, the complete live workflow.</p><span class="dur">90 min</span></div>
+        </li>
+        <li class="tl-item" data-reveal>
+          <div class="tl-left"><div class="tl-time"><span class="t">12:30</span><span class="ap">PM</span></div><h3>Podcast <svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg> Reels</h3></div>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-right"><p>The complete system for extracting 10–15 reel cuts from a long podcast video, a game changer for creators.</p><span class="dur">90 min</span></div>
+        </li>
+        <li class="tl-item" data-reveal>
+          <div class="tl-left"><div class="tl-time"><span class="t">2:00</span><span class="ap">PM</span></div><h3>Video Editing with Claude</h3></div>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-right"><p>Speed up your editing workflow with AI, faster cuts, structure and content planning.</p><span class="dur">60 min</span></div>
+        </li>
+        <li class="tl-item" data-reveal>
+          <div class="tl-left"><div class="tl-time"><span class="t">3:00</span><span class="ap">PM</span></div><h3>Branding with Claude</h3></div>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-right"><p>Ideas, directions and design execution for brand identity, with Claude as your creative partner.</p><span class="dur">45 min</span></div>
+        </li>
+        <li class="tl-item" data-reveal>
+          <div class="tl-left"><div class="tl-time"><span class="t">3:45</span><span class="ap">PM</span></div><h3>Social Media Posts</h3></div>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-right"><p>A system for daily posts and creatives that delivers consistency and saves time.</p><span class="dur">45 min</span></div>
+        </li>
+        <li class="tl-item" data-reveal>
+          <div class="tl-left"><div class="tl-time"><span class="t">4:30</span><span class="ap">PM</span></div><h3>Banners</h3></div>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-right"><p>Create high-impact, campaign-ready banners with Claude.</p><span class="dur">30 min</span></div>
+        </li>
+        <li class="tl-item" data-reveal>
+          <div class="tl-left"><div class="tl-time"><span class="t">5:00</span><span class="ap">PM</span></div><h3>Media Kit</h3></div>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-right"><p>Build your professional media kit with Claude, ready to pitch to brands.</p><span class="dur">40 min</span></div>
+        </li>
+        <li class="tl-item" data-reveal>
+          <div class="tl-left"><div class="tl-time"><span class="t">5:40</span><span class="ap">PM</span></div><h3>Invoice &amp; Documents</h3></div>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-right"><p>Invoices and client documents in minutes, professional formatting, zero hassle.</p><span class="dur">35 min</span></div>
+        </li>
+        <li class="tl-item" data-reveal>
+          <div class="tl-left"><div class="tl-time"><span class="t">6:15</span><span class="ap">PM</span></div><h3>Amazon Listing Content</h3></div>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-right"><p>Content and creatives for product listings, valuable for sellers and freelancers alike.</p><span class="dur">Till close</span></div>
+        </li>
+      </ol>
+    </div>
+    <p class="agenda-note" data-reveal>Indicative flow: the live order may flex a little with questions and demos. Breaks are woven in through the day.</p>
+  </section>
+
+  <section class="robot-break" aria-label="The robot keeps working">
+    <div class="inner">
+      <div class="bot-slot" data-reveal><img src="assets/robot-typing.webp" loading="lazy" decoding="async" alt="A cute boxy yellow robot with binocular eyes and tracked wheels, typing on a keyboard" /></div>
+      <div class="bot-copy" data-reveal style="--d:.08s">
+        <h2>The robots are here.<br><span class="serif-accent circled">Everything<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M170 9C128-1 52 0 20 17-4 30 10 52 74 56c62 4 118-4 120-26 1-17-36-25-88-24"/></svg></span> is getting automated.</h2>
+        <p>While you learn, the robot works: cutting reels, finishing Photoshop files, preparing client deliverables. This workshop teaches you to be the designer who directs the robot, not the one replaced by it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="extra wrap" id="extra">
+    <div class="sec-head" data-reveal>
+      <h2>Bonus skills<br>you will also learn</h2>
+      <p class="side">Beyond the core topics, learn these additional skills with Claude, the everyday tasks that quietly consume hours of client work. Master them, and running an entire studio on your own becomes far easier.</p>
+    </div>
+    <div class="sec-meta" data-reveal><span>(3)</span><span>Extra skills with Claude</span></div>
+
+    <div class="extra-grid">
+      <div class="extra-item wide" data-reveal>
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path pathLength="1" d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+        <div><h3><span class="no">01</span>Client Proposal &amp; Quotation</h3><p>Professional client proposals and quotations in minutes, with scope, deliverables and terms, and no copy-paste hassle.</p></div>
+      </div>
+      <div class="extra-item" data-reveal>
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect pathLength="1" x="5" y="3" width="14" height="18" rx="2"/><path pathLength="1" d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg></span>
+        <div><h3><span class="no">02</span>Pricing Calculator</h3><p>How to price every project correctly: build your own pricing system with Claude, based on scope, time and revisions.</p></div>
+      </div>
+      <div class="extra-item" data-reveal style="--d:.08s">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle pathLength="1" cx="12" cy="12" r="9"/><path pathLength="1" d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span>
+        <div><h3><span class="no">03</span>Portfolio Website Content</h3><p>About, services and case-study content for your portfolio website, written to impress clients and win work.</p></div>
+      </div>
+      <div class="extra-item" data-reveal>
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect pathLength="1" x="3" y="5" width="18" height="16" rx="2"/><path pathLength="1" d="M3 10h18M8 3v4M16 3v4M7.5 14.5h.01M12 14.5h.01M16.5 14.5h.01"/></svg></span>
+        <div><h3><span class="no">04</span>Instagram Content Calendar</h3><p>Plan a full month of post ideas, hooks and captions at once, and end the daily &ldquo;what should I post today?&rdquo; stress.</p></div>
+      </div>
+      <div class="extra-item" data-reveal style="--d:.08s">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path pathLength="1" d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span>
+        <div><h3><span class="no">05</span>Client WhatsApp Replies</h3><p>Professional, polite client replies, follow-ups and payment reminders, in the right tone, without wasting time.</p></div>
+      </div>
+      <div class="extra-item" data-reveal>
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></span>
+        <div><h3><span class="no">06</span>Design Brief <svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg> Concepts</h3><p>Learn to develop 3–4 strong creative directions from a client brief, so the right concept lands in the first round.</p></div>
+      </div>
+      <div class="extra-item" data-reveal style="--d:.08s">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle pathLength="1" cx="8.5" cy="8.5" r="4.5"/><circle pathLength="1" cx="15.5" cy="15.5" r="4.5"/></svg></span>
+        <div><h3><span class="no">07</span>Font &amp; Color Palette Research</h3><p>Font pairing and color palette research matched to the brand's mood, solid reasoning instead of guesswork.</p></div>
+      </div>
+      <div class="extra-item wide" data-reveal>
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M9 6h11M9 12h11M9 18h11"/><path pathLength="1" d="M3.5 6l1.2 1.2L7 4.9M3.5 12l1.2 1.2L7 10.9M3.5 18l1.2 1.2L7 16.9"/></svg></span>
+        <div><h3><span class="no">08</span>Print-Ready File Checklist</h3><p>A checklist for CMYK, bleed, fonts and final file checks, leaving no room for error in print-ready files.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mentor wrap" id="mentor">
+    <div class="sec-head" data-reveal>
+      <h2>Learn from<br>the mentor</h2>
+      <p class="side">Vibhu Trivedi is a graphic designer and design educator who has trained 5,000+ students. Every workflow in this workshop comes from his own client work.</p>
+    </div>
+    <div class="sec-meta" data-reveal><span>(4)</span><span>Your instructor</span></div>
+
+    <div class="mentor-grid">
+      <figure class="mentor-img" data-reveal>
+        <div class="frame"><img src="assets/mentor-vibhu.jpg" loading="lazy" decoding="async" alt="Studio portrait of Vibhu Trivedi in a black suit and black shirt against a dark black background" /></div>
+      </figure>
+      <div class="mentor-copy" data-reveal style="--d:.08s">
+        <h3>Vibhu <span class="grad-text">Trivedi</span></h3>
+        <p>Graphic designer and design educator. He has trained 5,000+ students on his platform, learn.designwithvibhu.com. Mentor at the Adobe Firefly Creators Workshop, with a community of 101K+ at @designwithvibhu.</p>
+        <p>This workshop is built on the real workflows Vibhu uses every day in his client work and content, no copy-paste theory.</p>
+        <div class="stats">
+          <div class="stat"><div class="v">101K+</div><div class="k">Instagram community @designwithvibhu</div></div>
+          <div class="stat"><div class="v">5,000+</div><div class="k">Students trained till date</div></div>
+          <div class="stat"><div class="v">Adobe</div><div class="k">Firefly Creators Workshop mentor</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing wrap" id="enroll">
+    <div class="sec-head" data-reveal>
+      <h2>One day.<br>One price.</h2>
+      <p class="side">One pass covers the full-day live session, every core workflow and bonus skill, plus the recording to rewatch later on the website portal.</p>
+    </div>
+    <div class="sec-meta" data-reveal><span>(5)</span><span>What your pass includes</span></div>
+
+    <div class="price-card">
+      <div>
+        <span class="tag">Limited Seats</span>
+        <div class="price">₹999<small> only</small></div>
+        <p class="price-note">Sunday, 27 December 2026 · 11 AM to evening · Full-day live practical masterclass. A one-day investment for a year-long speed advantage.</p>
+        <div class="enroll-row">
+          <img class="bot-point" src="assets/robot-point.webp" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+          <a class="enroll-btn enroll-big" href="https://rzp.io/rzp/5mVC73af" target="_blank" rel="noopener">Enroll Now <svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
+        </div>
+        <p class="seats-note">Seats are limited. Enrollment closes as soon as the batch is full.</p>
+      </div>
+      <ul class="includes">
+        <li><span class="tick">✓</span> Full-day live practical session with Vibhu Trivedi</li>
+        <li><span class="tick">✓</span> Claude × Photoshop complete workflow</li>
+        <li><span class="tick">✓</span> 10–15 reels from a podcast + video editing system</li>
+        <li><span class="tick">✓</span> Branding, social posts and banners</li>
+        <li><span class="tick">✓</span> Media kit, invoice/documents, Amazon listings</li>
+        <li><span class="tick">✓</span> Bonus skills: proposals, pricing, portfolio, content calendar and more</li>
+        <li><span class="tick">✓</span> Recording available later on the website portal</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="faq wrap" id="faq">
+    <div class="sec-head" data-reveal>
+      <h2>Questions?<br>Answered.</h2>
+      <p class="side">Everything you need to know about timing, the recording, what is covered and how your seat is confirmed.</p>
+    </div>
+    <div class="sec-meta" data-reveal><span>(6)</span><span>Before you enroll</span></div>
+
+    <div class="faq-list">
+      <details data-reveal>
+        <summary>When is the workshop, and what time does it start?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p>Sunday, 27 December 2026, from 11 AM to evening. It is a full-day live practical masterclass, an entire day of learning and building.</p>
+      </details>
+      <details data-reveal>
+        <summary>Is this suitable for beginners?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p>Yes. If you are a designer, student, freelancer or content creator and want to bring Claude into your workflow, this workshop is for you. Everything is demonstrated live, step by step.</p>
+      </details>
+      <details data-reveal>
+        <summary>What if I miss the live session?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p>No problem. The workshop recording will be available later on the website portal, so you can watch it again at your own pace.</p>
+      </details>
+      <details data-reveal>
+        <summary>What exactly will the workshop cover?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p>Controlling Photoshop with Claude, extracting 10–15 reel cuts from a podcast, video editing, branding, social media posts, banners, media kits, invoice and document creation, and Amazon listing content, all live and hands-on. Plus bonus skills: client proposals and quotations, pricing, portfolio content, Instagram calendar, client replies, brief-to-concept development, font and color research, and a print-ready checklist.</p>
+      </details>
+      <details data-reveal>
+        <summary>What is the fee, and how is my seat confirmed?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p>The fee is just ₹999. Your seat is confirmed as soon as you complete payment through the Enroll button. Seats are limited, so enrolling early is recommended.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="final wrap">
+    <div class="final-panel">
+      <div class="bot-peek" aria-hidden="true"><img src="assets/robot-wave.webp" loading="lazy" decoding="async" alt="" /></div>
+      <h2>Ready to design<br><span class="serif-accent circled">10× faster?<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M170 9C128-1 52 0 20 17-4 30 10 52 74 56c62 4 118-4 120-26 1-17-36-25-88-24"/></svg></span></h2>
+      <p>Sunday, 27 December. You relax, Claude does the work: one designer, an entire studio. Learn the system to earn more in less time.</p>
+      <div class="countdown" aria-label="Workshop countdown">
+        <div class="cell"><div class="num cd-d">–</div><div class="lab">Days</div></div>
+        <div class="cell"><div class="num cd-h">–</div><div class="lab">Hours</div></div>
+        <div class="cell"><div class="num cd-m">–</div><div class="lab">Minutes</div></div>
+        <div class="cell"><div class="num cd-s">–</div><div class="lab">Seconds</div></div>
+      </div>
+      <a class="enroll-btn enroll-big" href="https://rzp.io/rzp/5mVC73af" target="_blank" rel="noopener">Enroll Now · ₹999 <svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
+    </div>
+  </section>
+
+</main>
+
+
+<div class="enroll-popup" id="enrollPopup" role="region" aria-label="Enroll in the workshop">
+  <div class="pop-box">
+    <div class="pop-bot-wrap" id="popBot" role="button" tabindex="0" aria-label="Workshop robot: tap for a message">
+      <div class="pop-bubble" id="popBubble">Beep! You relax, I do the work.</div>
+      <img class="pop-bot" src="assets/robot-point.webp" decoding="async" alt="" aria-hidden="true" />
+    </div>
+    <div class="pop-text">
+      <div class="amt"><span class="cur">₹</span>999<small>only</small></div>
+      <div class="when">Sun 27 Dec · 11 AM<span class="when-more"> · Full-day live masterclass</span></div>
+    </div>
+    <a class="enroll-btn pop-enroll" href="https://rzp.io/rzp/5mVC73af" target="_blank" rel="noopener">Enroll Now</a>
+    <button class="pop-close" id="popClose" type="button" aria-label="Dismiss enroll box">&times;</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+<script>
+  (function () {
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Countdown to Sunday, 27 December 2026, 11:00 AM IST (hero + final CTA) */
+    var target = new Date('2026-12-27T11:00:00+05:30').getTime();
+    var els = {
+      d: document.querySelectorAll('.cd-d'), h: document.querySelectorAll('.cd-h'),
+      m: document.querySelectorAll('.cd-m'), s: document.querySelectorAll('.cd-s')
+    };
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function setAll(list, val) { for (var i = 0; i < list.length; i++) list[i].textContent = val; }
+    function tick() {
+      var diff = target - Date.now();
+      if (diff <= 0) { setAll(els.d, '00'); setAll(els.h, '00'); setAll(els.m, '00'); setAll(els.s, '00'); return; }
+      setAll(els.d, Math.floor(diff / 86400000));
+      setAll(els.h, pad(Math.floor(diff / 3600000) % 24));
+      setAll(els.m, pad(Math.floor(diff / 60000) % 60));
+      setAll(els.s, pad(Math.floor(diff / 1000) % 60));
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    /* Scroll reveal (CSS view-timeline where supported; IO fallback, content visible by default) */
+    var revealEls = document.querySelectorAll('[data-reveal]');
+    var viewTimeline = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+    var hasGsap = !!(window.gsap && window.ScrollTrigger);
+    if (hasGsap && !reduced) {
+      document.documentElement.classList.add('gsap');
+      gsap.registerPlugin(ScrollTrigger);
+      var heroReveal = document.querySelectorAll('.hero [data-reveal]');
+      var restReveal = Array.prototype.filter.call(revealEls, function (el) { return !el.closest('.hero'); });
+
+      /* page intro: hero builds in, title rows rise from a mask */
+      gsap.timeline({ defaults: { ease: 'power3.out' } })
+        .from('.nav', { y: -40, opacity: 0, duration: .8 })
+        .from(heroReveal, { y: 40, opacity: 0, duration: 1, stagger: .09, clearProps: 'transform,opacity' }, .1)
+        .from('h1.hero-title .row', { yPercent: 100, rotate: 2, duration: 1.1, stagger: .12, ease: 'expo.out' }, .2)
+        .from('.hero-cta > *', { y: 30, opacity: 0, duration: .7, stagger: .08, clearProps: 'transform,opacity' }, .6);
+
+      /* everything else reveals as it scrolls in (clearProps so CSS hover transforms keep working) */
+      gsap.set(restReveal, { y: 50, opacity: 0 });
+      ScrollTrigger.batch(restReveal, {
+        start: 'top 88%', once: true,
+        onEnter: function (b) { gsap.to(b, { y: 0, opacity: 1, duration: .9, ease: 'power3.out', stagger: .1, clearProps: 'transform,opacity' }); }
+      });
+
+      /* scroll-scrubbed motion */
+      gsap.to('h1.hero-title .row:first-child', { xPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      gsap.to('h1.hero-title .row:last-child', { xPercent: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      /* photo parallax: the photo (18% taller than its frame) drifts slower than the page */
+      gsap.utils.toArray('.frame img').forEach(function (img) {
+        gsap.fromTo(img, { yPercent: -15 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
+      });
+      gsap.utils.toArray('.circled').forEach(function (el) {
+        ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: function () { gsap.delayedCall(el.closest('.hero') ? 1 : 0, function () { el.classList.add('is-drawn'); }); } });
+      });
+      /* timeline: rail spans first dot to last dot; fill scrubs with scroll; dots light at the same line */
+      var tl = document.querySelector('.timeline');
+      if (tl) {
+        var rail = tl.querySelector('.tl-rail'), dots = tl.querySelectorAll('.tl-dot');
+        /* sum offsetTops up to .timeline: offsets ignore the reveal transforms, so this is the settled layout */
+        var mid = function (d) { var y = d.offsetHeight / 2; for (var n = d; n && n !== tl; n = n.offsetParent) y += n.offsetTop; return y; };
+        var placeRail = function () {
+          var y0 = mid(dots[0]);
+          rail.style.top = y0 + 'px';
+          rail.style.bottom = 'auto';
+          rail.style.height = (mid(dots[dots.length - 1]) - y0) + 'px';
+        };
+        placeRail();
+        ScrollTrigger.addEventListener('refreshInit', placeRail);
+        gsap.to('.tl-progress', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: rail, start: 'top 60%', end: 'bottom 60%', scrub: true } });
+        dots.forEach(function (d) {
+          ScrollTrigger.create({ trigger: d, start: 'center 60%', toggleClass: { targets: d.closest('.tl-item'), className: 'is-on' } });
+        });
+      }
+      gsap.fromTo('.robot-break .bot-slot img', { x: -120, rotate: -12 }, { x: 0, rotate: 0, ease: 'none', scrollTrigger: { trigger: '.robot-break', start: 'top bottom', end: 'center center', scrub: 1 } });
+      gsap.fromTo('.robot-break', { clipPath: 'inset(6% 4% 6% 4% round 48px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: '.robot-break', start: 'top bottom', end: 'top 40%', scrub: true } });
+    } else if (reduced || viewTimeline || !('IntersectionObserver' in window)) {
+      revealEls.forEach(function (el) { el.classList.add('in'); });
+    } else {
+      document.documentElement.classList.add('js-reveal');
+      setTimeout(function () { revealEls.forEach(function (el) { el.classList.add('in'); }); }, 6000);
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      revealEls.forEach(function (el) { io.observe(el); });
+    }
+
+    /* Scroll progress + header firms up once the page scrolls */
+    var bar = document.getElementById('progressBar');
+    var navShell = document.querySelector('.nav-shell');
+    var ticking = false;
+    function onScroll() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var y = window.scrollY || 0;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+      if (navShell) navShell.classList.toggle('scrolled', y > 24);
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+    }, { passive: true });
+    onScroll();
+
+    /* Enroll popup: slides up as soon as the page opens; robot seated on top.
+       Steps aside while the pricing / final CTA sections are on screen so it
+       never covers an Enroll button, and stays gone once dismissed. */
+    var popup = document.getElementById('enrollPopup');
+    var popDismissed = false, popShown = false, ctaInView = 0, ctaSeen = new Set();
+    function syncPopup() {
+      var open = popShown && !popDismissed && ctaInView === 0;
+      popup.classList.toggle('show', open);
+      popup.classList.toggle('away', popShown && !popDismissed && ctaInView > 0);
+      document.body.classList.toggle('popup-open', open);
+    }
+    setTimeout(function () { popShown = true; syncPopup(); }, reduced ? 60 : 700);
+    document.getElementById('popClose').addEventListener('click', function () {
+      popDismissed = true;
+      popup.classList.remove('show', 'away');
+      popup.classList.add('dismissed');
+      document.body.classList.remove('popup-open');
+      setTimeout(function () { popup.style.display = 'none'; }, reduced ? 0 : 700);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && popShown && !popDismissed) document.getElementById('popClose').click();
+    });
+    if ('IntersectionObserver' in window) {
+      var ctaIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) ctaSeen.add(e.target); else ctaSeen.delete(e.target); });
+        ctaInView = ctaSeen.size;
+        syncPopup();
+      }, { threshold: 0.01 });
+      ['enroll'].forEach(function (id) { var el = document.getElementById(id); if (el) ctaIO.observe(el); });
+      var finalSec = document.querySelector('.final');
+      if (finalSec) ctaIO.observe(finalSec);
+      var heroCta = document.querySelector('.hero-cta');
+      if (heroCta) ctaIO.observe(heroCta);
+    }
+
+    /* Popup robot is interactive: it bobs and tilts left-right (CSS) like it is
+       looking around, leans toward the cursor, and hops + talks on tap. */
+    var popBot = document.getElementById('popBot');
+    var popBubble = document.getElementById('popBubble');
+    var lines = [
+      'Beep! You relax, I do the work.',
+      'Full-day workshop, just ₹999!',
+      '10–15 reels from one podcast? On it.',
+      'Photoshop file? Already automated.',
+      'One designer. Full studio. That\u2019s the plan.',
+      'See you Sunday, 27 Dec at 11 AM!'
+    ];
+    var li = 0, hideTimer = null;
+    function say(next) {
+      if (next) li = (li + 1) % lines.length;
+      popBubble.textContent = lines[li];
+      popBot.classList.add('talking');
+      if (!reduced) { popBot.classList.remove('hop'); void popBot.offsetWidth; popBot.classList.add('hop'); }
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () { popBot.classList.remove('talking'); }, 4200);
+    }
+    popBot.addEventListener('click', function () { say(true); });
+    popBot.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); say(true); }
+    });
+    /* greet once, shortly after the popup slides in */
+    setTimeout(function () { if (popup.classList.contains('show')) say(false); }, reduced ? 400 : 2100);
+    /* lean toward the cursor / touch point while it moves over the popup */
+    if (!reduced && window.matchMedia('(hover: hover)').matches) {
+      popup.addEventListener('pointermove', function (e) {
+        var r = popup.getBoundingClientRect();
+        var rel = (e.clientX - r.left) / r.width - 0.5;
+        popBot.style.transform = 'rotate(' + (rel * 7).toFixed(2) + 'deg)';
+      });
+      popup.addEventListener('pointerleave', function () { popBot.style.transform = ''; });
+    }
+
+    /* Lenis smooth scroll, driven by GSAP's ticker so ScrollTrigger stays in sync */
+    if (window.Lenis && hasGsap && !reduced) {
+      var lenis = new Lenis({ lerp: 0.1 });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+      gsap.ticker.lagSmoothing(0);
+      /* marquee leans with scroll speed */
+      var skew = gsap.quickTo('.marquee', 'skewX', { duration: .4, ease: 'power3' });
+      lenis.on('scroll', function (l) { skew(gsap.utils.clamp(-12, 12, l.velocity * -0.4)); });
+      /* in-page links glide, honouring each target's scroll-margin-top */
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href^="#"]');
+        if (!a || a.getAttribute('href').length < 2) return;
+        var el = document.querySelector(a.getAttribute('href'));
+        if (!el) return;
+        e.preventDefault();
+        var offset = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+        lenis.scrollTo(el.getBoundingClientRect().top + window.scrollY - offset, { duration: 1.3 });
+        history.replaceState(null, '', a.getAttribute('href'));
+      });
+    }
+
+    /* Custom cursor: dot tracks instantly, ring trails; grows over links, says "View" over images */
+    if (hasGsap && !reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      var root = document.documentElement;
+      var dot = document.querySelector('.cursor-dot'), ring = document.querySelector('.cursor-ring');
+      root.classList.add('has-cursor');
+      var dx = gsap.quickTo(dot, 'x', { duration: .08 }), dy = gsap.quickTo(dot, 'y', { duration: .08 });
+      var rx = gsap.quickTo(ring, 'x', { duration: .45, ease: 'power3' }), ry = gsap.quickTo(ring, 'y', { duration: .45, ease: 'power3' });
+      window.addEventListener('pointermove', function (e) {
+        root.classList.add('cursor-on');
+        dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY);
+      }, { passive: true });
+      document.addEventListener('pointerleave', function () { root.classList.remove('cursor-on'); });
+      document.addEventListener('pointerover', function (e) {
+        var link = e.target.closest('a, button, summary, [role="button"]');
+        ring.classList.toggle('is-link', !!link);
+        gsap.to(ring, { scale: link ? 1.6 : 1, duration: .35, ease: 'power3.out' });
+      });
+      document.addEventListener('pointerdown', function () { ring.classList.add('is-down'); gsap.to(ring, { scale: '-=.25', duration: .15 }); });
+      document.addEventListener('pointerup', function () { ring.classList.remove('is-down'); gsap.to(ring, { scale: '+=.25', duration: .2 }); });
+    }
+  })();
+</script>
+</body>
+</html>
