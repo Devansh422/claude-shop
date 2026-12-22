@@ -158,6 +158,7 @@
   .black{background:var(--ink);color:#f7efe9;margin:clamp(30px,4vw,56px) 0 0;padding:clamp(52px,7vw,96px) 0 clamp(52px,7vw,88px)}
   .feature-img{margin-top:clamp(28px,4vw,44px);border-radius:var(--radius);overflow:hidden}
   .feature-img .frame{aspect-ratio:16/9}
+  .frame picture{display:block;height:100%}
   .cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px;align-items:stretch}
   .card{background:#fff;color:var(--ink);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(247,239,233,.14);box-shadow:0 22px 50px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.22,.8,.3,1),box-shadow .35s ease}
   .card:hover{transform:translateY(-6px);box-shadow:0 32px 64px rgba(0,0,0,.45)}
@@ -205,7 +206,13 @@
   .robot-break{margin:clamp(56px,7vw,92px) 0 0;background:linear-gradient(120deg,var(--maroon),#57121c 55%,#7a1a1a);color:#f7efe9;overflow:hidden}
   .robot-break .inner{margin:0 auto;justify-content:center;padding:clamp(40px,5vw,64px) var(--gutter);display:flex;align-items:center;gap:clamp(20px,4vw,56px);flex-wrap:wrap}
   .robot-break .bot-slot{width:clamp(170px,22vw,270px);flex:0 0 auto;animation:bot-bob 3.2s ease-in-out infinite}
-  .robot-break .bot-slot video{display:block;width:100%;height:auto;filter:url(#blue-key) drop-shadow(0 18px 26px rgba(0,0,0,.45))}
+  /* WebKit (Safari, every iOS browser) ignores SVG filters on video: there a canvas keys the blue out instead */
+  .bot-video.is-keyed{position:relative;filter:drop-shadow(0 14px 20px rgba(0,0,0,.4)) !important}
+  .is-keyed canvas{display:block;width:100%;height:auto;background:url("assets/bot-poster.webp") center/100% 100% no-repeat}
+  .is-keyed canvas.has-frame{background:none}
+  /* the source video stays full size (iOS pauses autoplay it deems hidden) but practically invisible under the canvas */
+  .is-keyed video{position:absolute;inset:0;width:100%;height:100%;opacity:.001;pointer-events:none}
+  .robot-break .bot-slot .bot-video{display:block;width:100%;height:auto;filter:url(#blue-key) drop-shadow(0 18px 26px rgba(0,0,0,.45))}
   .robot-break h2{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:1;font-size:var(--fs-h3)}
   .robot-break h2 .serif-accent{color:#ffb59d}
   /* heading on two lines; paragraph measure (in em, so it scales with the text) set for two lines on desktop */
@@ -386,6 +393,7 @@
   @media (max-width:640px){
     :root{--gutter:max(20px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
     .hero-sub{font-size:15px;line-height:1.5}
+    .feature-img .frame{aspect-ratio:3/4}
     .countdown-note{white-space:nowrap;font-size:min(13px,calc((100vw - 2 * var(--gutter)) / 32))}
     .sec-head .side{font-size:13px;line-height:1.5}
     .card p{font-size:13px}
@@ -518,7 +526,7 @@
       <div class="sec-meta" data-reveal><span>(1)</span><span>What you'll learn</span></div>
 
       <figure class="feature-img" data-reveal>
-        <div class="frame"><img src="assets/office-clones.webp" loading="lazy" decoding="async" alt="Vibhu Trivedi relaxing in a leather office chair with his feet on the desk while a full office of his clones works at computers behind him and one reports that the task is done" /></div>
+        <div class="frame"><picture><source media="(max-width:640px)" srcset="assets/cr1-tall-800.webp 800w, assets/cr1-tall-1600.webp 1600w" sizes="calc(100vw - 2 * var(--gutter))" width="1600" height="2133" /><img src="assets/cr1-wide-1440.webp" srcset="assets/cr1-wide-1440.webp 1440w, assets/cr1-wide-2880.webp 2880w" sizes="(min-width:1920px) 1856px, calc(100vw - 2 * var(--gutter))" width="2880" height="1620" loading="lazy" decoding="async" alt="Vibhu Trivedi leaning back in a lounge chair with his hands behind his head, next to a smiling robot with its feet up, while his team works at desks in a bright office" /></picture></div>
       </figure>
 
       <div class="cards">
@@ -631,7 +639,7 @@
 
   <section class="robot-break" aria-label="The robot keeps working">
     <div class="inner">
-      <div class="bot-slot" data-reveal><video class="bot-video" src="assets/bot.mp4" poster="assets/bot-poster.jpg" width="540" height="608" autoplay muted loop playsinline preload="metadata" aria-label="A friendly retro robot with a smiling screen face waving, its chest display reading Claude Workshop 27 Dec"></video></div>
+      <div class="bot-slot" data-reveal><video class="bot-video" src="assets/bot.mp4" poster="assets/bot-poster.webp" width="540" height="608" autoplay muted loop playsinline preload="metadata" aria-label="A friendly retro robot with a smiling screen face waving, its chest display reading Claude Workshop 27 Dec"></video></div>
       <!-- blue-screen key: alpha = 4(R+G) - 4B + 1.5A (A keeps the empty filter margin clear), so pure blue goes clear and the robot (no strong blue) stays opaque -->
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="blue-key" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 4 -4 1.5 0"/></filter></svg>
       <div class="bot-copy" data-reveal style="--d:.08s">
@@ -721,7 +729,7 @@
         <div class="price">₹999<small> only</small></div>
         <p class="price-note">Sunday, 27 December 2026 · 11 AM to evening · Full-day live practical masterclass. A one-day investment for a year-long speed advantage.</p>
         <div class="enroll-row">
-          <video class="bot-point bot-video" src="assets/bot.mp4" poster="assets/bot-poster.jpg" width="540" height="608" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <video class="bot-point bot-video" src="assets/bot.mp4" poster="assets/bot-poster.webp" width="540" height="608" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
           <a class="enroll-btn enroll-big" href="https://rzp.io/rzp/5mVC73af" target="_blank" rel="noopener">Enroll Now <svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
         </div>
         <p class="seats-note">Seats are limited. Enrollment closes as soon as the batch is full.</p>
@@ -790,7 +798,7 @@
   <div class="pop-box">
     <div class="pop-bot-wrap" id="popBot" role="button" tabindex="0" aria-label="Workshop robot: tap for a message">
       <div class="pop-bubble" id="popBubble">Beep! You relax, I do the work.</div>
-      <video class="pop-bot bot-video" src="assets/bot.mp4" poster="assets/bot-poster.jpg" width="540" height="608" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <video class="pop-bot bot-video" src="assets/bot.mp4" poster="assets/bot-poster.webp" width="540" height="608" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
     </div>
     <div class="pop-text">
       <div class="when"><span>Sun 27 Dec · 11 AM</span><span>Full-day live masterclass</span></div>
@@ -811,6 +819,62 @@
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     /* reduced motion: hold the hero video on its poster */
     if (reduced) document.querySelectorAll('.bot-video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+
+    /* Robot videos on WebKit: Safari and all iOS browsers skip the #blue-key SVG filter on <video>,
+       so draw each video into a WebGL canvas that applies the same key: alpha = 4(R+G) - 4B + 1.5 */
+    var ua = navigator.userAgent;
+    var isWebKit = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ||
+      (/AppleWebKit/.test(ua) && !/Chrome|Chromium|Edg|OPR|Android/.test(ua));
+    var keyed = [];
+    if (isWebKit) document.querySelectorAll('video.bot-video').forEach(function (v) {
+      var c = document.createElement('canvas');
+      c.width = 540; c.height = 608;
+      /* wrapper takes the video's classes, so its size, bob and scroll motion carry over */
+      var w = document.createElement('span');
+      w.className = v.className + ' is-keyed';
+      if (v.getAttribute('aria-label')) { w.setAttribute('role', 'img'); w.setAttribute('aria-label', v.getAttribute('aria-label')); }
+      else w.setAttribute('aria-hidden', 'true');
+      var gl = c.getContext('webgl', { premultipliedAlpha: true, alpha: true });
+      if (!gl) return;
+      function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+      var prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, 'precision mediump float;uniform sampler2D t;varying vec2 uv;void main(){vec3 c=texture2D(t,uv).rgb;float a=clamp(4.*(c.r+c.g)-4.*c.b+1.5,0.,1.);if(a<1.)c.b=min(c.b,max(c.r,c.g)+.08);gl_FragColor=vec4(c*a,a);}'));
+      gl.linkProgram(prog); gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); });
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      v.parentNode.insertBefore(w, v);
+      v.className = ''; v.setAttribute('aria-hidden', 'true'); v.removeAttribute('aria-label');
+      w.appendChild(c); w.appendChild(v);
+      var visible = false;
+      function draw() {
+        if (v.readyState >= 2) {
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          c.classList.add('has-frame');
+        }
+        if (visible && !v.paused) next();
+      }
+      /* one draw per decoded frame where supported (Safari 15.4+), otherwise per animation frame */
+      var next = v.requestVideoFrameCallback ? function () { v.requestVideoFrameCallback(draw); } : function () { requestAnimationFrame(draw); };
+      v.addEventListener('playing', function () { if (visible) next(); });
+      v.addEventListener('loadeddata', draw);
+      new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting;
+        if (visible && !reduced) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); next(); }
+        else if (!visible) v.pause();
+      }).observe(c);
+      keyed.push(v);
+    });
+    /* iOS Low Power Mode blocks muted autoplay until the first touch: start the robots then */
+    if (keyed.length && !reduced) {
+      var kick = function () { keyed.forEach(function (v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }); };
+      ['touchstart', 'click'].forEach(function (e) { document.addEventListener(e, kick, { once: true, passive: true }); });
+    }
 
     /* Countdown to Sunday, 27 December 2026, 11:00 AM IST (hero + final CTA) */
     var target = new Date('2026-12-27T11:00:00+05:30').getTime();
@@ -869,7 +933,7 @@
           ScrollTrigger.create({ trigger: d, start: 'center 60%', toggleClass: { targets: d.closest('.tl-item'), className: 'is-on' } });
         });
       }
-      gsap.fromTo('.robot-break .bot-slot video', { x: -120, rotate: -12 }, { x: 0, rotate: 0, ease: 'none', scrollTrigger: { trigger: '.robot-break', start: 'top bottom', end: 'center center', scrub: 1 } });
+      gsap.fromTo('.robot-break .bot-slot .bot-video', { x: -120, rotate: -12 }, { x: 0, rotate: 0, ease: 'none', scrollTrigger: { trigger: '.robot-break', start: 'top bottom', end: 'center center', scrub: 1 } });
       gsap.fromTo('.robot-break', { clipPath: 'inset(6% 4% 6% 4% round 48px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: '.robot-break', start: 'top bottom', end: 'top 40%', scrub: true } });
     }
 
