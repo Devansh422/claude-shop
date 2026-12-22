@@ -109,14 +109,14 @@
   .hero-proof .big{font-family:var(--display);font-weight:400;letter-spacing:.01em;font-size:calc(var(--fs-lead) * 2.786);line-height:.7;color:var(--ink)}
   /* trim both boxes to cap-top..baseline so they centre exactly; number cap (.7em) = 1.25 line + .7 cap of the text */
   .hero-proof .big,.hero-proof .proof-text{text-box:trim-both cap alphabetic}
-  h1.hero-title{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:.92;font-size:clamp(48px,calc((100vw - 2 * var(--gutter)) / 4.95),360px);letter-spacing:.005em}
-  h1.hero-title{display:flex;justify-content:space-between;gap:.25em}
-  h1.hero-title .row{display:block;white-space:nowrap}
+  h1.hero-title{margin:0;line-height:0}
+  h1.hero-title img{display:block;width:100%;height:auto}
   .hero-strip{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:2px solid var(--ink);margin-top:clamp(18px,2.6vw,30px);padding-top:16px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.02em;text-transform:uppercase;font-size:var(--fs-lead)}
   .hero-strip b{color:var(--red);font-weight:800}
   .hero-img{margin-top:clamp(22px,3vw,36px);border-radius:var(--radius);overflow:hidden}
   .frame{overflow:hidden}
   .frame img{width:100%;height:118%;object-fit:cover;will-change:transform}
+  .frame video{display:block;width:100%;height:100%;object-fit:cover}
   .hero-img .frame{aspect-ratio:16/9}
   .hero-img img{object-position:50% 38%}
   .hero-cta{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,36px);flex-wrap:nowrap;padding:clamp(30px,4vw,48px) 0 0;text-align:center}
@@ -427,7 +427,6 @@
     .logo-sub{display:none}
     .nav-date .d-full{display:none}
     .nav-date .d-short{display:inline}
-    .hero-img .frame{aspect-ratio:4/3}
     .hero-img img{object-position:52% 30%}
     .hero-cta{gap:7px}
     .hero-cta a{font-size:clamp(30px,9vw,40px)}
@@ -460,7 +459,7 @@
   html.lenis,html.lenis body{height:auto}
   html.lenis{scroll-behavior:auto}
   .lenis.lenis-stopped{overflow:hidden}
-  h1.hero-title .row{will-change:transform}
+  h1.hero-title img{will-change:transform}
   /* CUSTOM CURSOR (fine pointers only, added by JS) */
   .cursor-dot,.cursor-ring{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .25s ease}
   .cursor-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--red)}
@@ -510,8 +509,7 @@
     </div>
 
     <h1 class="hero-title" data-reveal>
-      <span class="row">Claude +</span>
-      <span class="row grad-text">Photoshop</span>
+      <img class="hero-logo" src="assets/hero-logo.webp" width="2695" height="885" fetchpriority="high" decoding="async" alt="Claude + Photoshop: You relax, AI does it all." />
     </h1>
 
     <div class="hero-strip" data-reveal>
@@ -521,7 +519,7 @@
     </div>
 
     <figure class="hero-img" data-reveal>
-      <div class="frame"><img src="assets/hero-highfive.webp" fetchpriority="high" decoding="async" alt="Vibhu Trivedi in a black outfit seated in a deep maroon studio with red-orange lighting, high-fiving his cute boxy yellow tracked robot buddy" /></div>
+      <div class="frame"><video class="hero-video" src="hero-bg.mp4" poster="assets/hero-bg-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Vibhu Trivedi sitting on a stool and shrugging while retro robots do office work around him, under a Claude + Photoshop sign"></video></div>
     </figure>
 
     <div class="hero-cta">
@@ -848,6 +846,8 @@
 <script>
   (function () {
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* reduced motion: hold the hero video on its poster */
+    if (reduced) document.querySelectorAll('.hero-video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
 
     /* Countdown to Sunday, 27 December 2026, 11:00 AM IST (hero + final CTA) */
     var target = new Date('2026-12-27T11:00:00+05:30').getTime();
@@ -882,7 +882,7 @@
       gsap.timeline({ defaults: { ease: 'power3.out' } })
         .from('.nav', { y: -40, opacity: 0, duration: .8 })
         .from(heroReveal, { y: 40, opacity: 0, duration: 1, stagger: .09, clearProps: 'transform,opacity' }, .1)
-        .from('h1.hero-title .row', { yPercent: 100, rotate: 2, duration: 1.1, stagger: .12, ease: 'expo.out' }, .2)
+        .from('h1.hero-title img', { y: 60, scale: .96, opacity: 0, duration: 1.2, ease: 'expo.out' }, .2)
         .from('.hero-cta > *', { y: 30, opacity: 0, duration: .7, stagger: .08, clearProps: 'transform,opacity' }, .6);
 
       /* everything else reveals as it scrolls in (clearProps so CSS hover transforms keep working) */
@@ -893,8 +893,7 @@
       });
 
       /* scroll-scrubbed motion */
-      gsap.to('h1.hero-title .row:first-child', { xPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-      gsap.to('h1.hero-title .row:last-child', { xPercent: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      gsap.to('h1.hero-title img', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
       /* photo parallax: the photo (18% taller than its frame) drifts slower than the page */
       gsap.utils.toArray('.frame img').forEach(function (img) {
         gsap.fromTo(img, { yPercent: -15 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
