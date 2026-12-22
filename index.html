@@ -20,6 +20,9 @@
   All Enroll buttons (class "enroll-btn") open the Razorpay payment page.
 -->
 <style>
+  @font-face{font-family:"Base";src:url("assets/base.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+  /* Base is used at regular only: bold rules fall back to 400 instead of a faux bold */
+  html{font-synthesis-weight:none}
   @font-face{font-family:"Badrock";src:url("assets/BADROCK.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
   :root{
     --peach:#f6ece7; --peach-2:#fbf4f0; --ink:#17181c; --maroon:#3d0f16;
@@ -34,7 +37,7 @@
     --fs-h2:clamp(44px,calc(4.6vw + 14px),100px); --fs-h1:clamp(56px,calc(8vw + 14px),160px);
     --fs-btn:clamp(26px,calc(1.6vw + 14px),44px);
     --gutter:max(32px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
-    --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --body:"Base",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     --display:"Badrock",Impact,"Arial Narrow",sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -102,9 +105,6 @@
   h1.hero-title{margin:0;line-height:0}
   .hero-banner{position:relative;margin:0;line-height:0;border-radius:var(--radius);overflow:hidden}
   .hero-banner img{display:block;width:100%;height:auto}
-  /* clickable hotspot over the ENROLL NOW button painted into the banner */
-  .hero-banner-enroll{position:absolute;left:84.3%;top:86.5%;width:11%;height:4%;border-radius:4px}
-  .hero-banner-enroll:focus-visible{outline:3px solid rgba(244,63,78,.7);outline-offset:3px}
   h1.hero-title img{display:block;width:100%;height:auto}
   .hero-strip{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:2px solid var(--ink);margin-top:clamp(18px,2.6vw,30px);padding-top:16px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.02em;text-transform:uppercase;font-size:var(--fs-lead)}
   .hero-strip b{color:var(--red);font-weight:800}
@@ -131,7 +131,7 @@
   .hero-cta a.enroll-btn:hover{background-image:linear-gradient(90deg,#3d0f16,#f43f4e,#ff6a1a,#f43f4e,#3d0f16)}
   .hero-cta a:focus-visible{outline:3px solid rgba(244,63,78,.45);outline-offset:4px;border-radius:8px}
   @keyframes cta-shimmer{to{background-position:100% 0}}
-  .hero-sub{max-width:56em;text-wrap:balance;margin:26px auto 0;text-align:center;font-size:var(--fs-lead);font-weight:600;line-height:1.4}
+  .hero-sub{max-width:68em;text-wrap:balance;margin:26px auto 0;text-align:center;font-size:var(--fs-lead);font-weight:600;line-height:1.4}
   /* hand-drawn oval around "relaxing", drawn in once on load */
   .circled{position:relative;display:inline-block;margin:0 .32em}
   .circled svg{position:absolute;inset:-.32em -.45em -.28em -.4em;width:calc(100% + .85em);height:calc(100% + .6em);overflow:visible;pointer-events:none}
@@ -493,8 +493,7 @@
   <header class="hero wrap">
     <!-- banner stands in for the hero top, title, strip and video; unwrap the <template> to bring them back -->
     <h1 class="hero-banner" data-reveal>
-      <img src="assets/hero-banner-1440.webp" srcset="assets/hero-banner-1440.webp 1440w, assets/hero-banner-2880.webp 2880w" sizes="(min-width:1920px) 1856px, calc(100vw - 2 * var(--gutter))" width="2880" height="1620" fetchpriority="high" decoding="async" alt="Claude + Photoshop: You relax, AI does it all. Full-day practical AI workshop with Vibhu Trivedi, trusted by 5000+ students (4.9 from 1.2K+ reviews). Photoshop with AI, reels and branding, live and hands-on. Sunday 27 Dec 2026, 11:00 AM. Less time, more clients, more income. Rs 999 only." />
-      <a class="hero-banner-enroll" href="https://rzp.io/rzp/5mVC73af" target="_blank" rel="noopener" aria-label="Enroll now"></a>
+      <img src="assets/hero-banner-v2-1440.webp" srcset="assets/hero-banner-v2-1440.webp 1440w, assets/hero-banner-v2-2880.webp 2880w" sizes="(min-width:1920px) 1856px, calc(100vw - 2 * var(--gutter))" width="2880" height="1620" fetchpriority="high" decoding="async" alt="Claude + Photoshop: You relax, AI does it all. Full-day practical AI workshop with Vibhu Trivedi, trusted by 5000+ students (4.9 from 1.2K+ reviews). Photoshop with AI, reels and branding, live and hands-on. Sunday 27 Dec 2026, 11:00 AM. Less time, more clients, more income. Rs 999 only." />
     </h1>
     <template>
     <div class="hero-top" data-reveal>
