@@ -56,16 +56,8 @@
   .wrap{margin:0 auto;padding:0 var(--gutter)}
   .ico-arrow{width:1em;height:1em;display:inline-block;vertical-align:-.12em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
   .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .serif-accent{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:600;text-transform:none;letter-spacing:0}
   .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:100}
   .progress i{display:block;height:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(0)}
-  /* content is visible by default; reveal only enhances */
-  @supports (animation-timeline: view()){
-    [data-reveal]{animation:reveal-up linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
-    @keyframes reveal-up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-  }
-  .js-reveal [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1);transition-delay:var(--d,0s)}
-  .js-reveal [data-reveal].in{opacity:1;transform:none}
 
   /* NAV: floating pill, logo | centred link track | Sunday date chip */
   .nav-shell{position:sticky;top:12px;z-index:50;padding:12px var(--gutter) 0}
@@ -141,7 +133,7 @@
   .robot-break .circled path,.final .circled path{stroke-width:3.2}
   .robot-break .circled{margin-left:0}
   @keyframes draw-oval{to{stroke-dashoffset:0}}
-  .hero-sub .serif-accent{color:var(--red);font-size:1.12em}
+  .hero-sub .serif-accent{color:var(--red)}
   .countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:38px}
   .countdown .cell{background:var(--ink);color:#fff;border-radius:18px;min-width:92px;padding:16px 10px 12px;text-align:center}
   .countdown .num{font-family:var(--display);font-weight:400;letter-spacing:.02em;font-size:var(--fs-h3);line-height:1}
@@ -165,7 +157,6 @@
   .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px 48px;flex-wrap:wrap;border-top:2px solid currentColor;padding-top:clamp(28px,3vw,48px)}
   .sec-head h2{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:.98;font-size:var(--fs-h2)}
   .sec-head h2 .serif-accent{color:var(--red)}
-  .sec-head h2 .serif-accent,.robot-break h2 .serif-accent,.final h2 .serif-accent{font-size:.8em}
   .sec-head .side{flex:0 1 560px;font-size:var(--fs-body);font-weight:500;line-height:1.5;color:var(--muted)}
   .black .sec-head .side{color:#cfc8c2}
   .sec-meta{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;border-top:2px solid currentColor;margin-top:clamp(28px,3vw,40px);padding-top:16px;font-size:var(--fs-sm);font-weight:700}
@@ -221,7 +212,7 @@
   .robot-break{margin:clamp(56px,7vw,92px) 0 0;background:linear-gradient(120deg,var(--maroon),#57121c 55%,#7a1a1a);color:#f7efe9;overflow:hidden}
   .robot-break .inner{margin:0 auto;justify-content:center;padding:clamp(40px,5vw,64px) var(--gutter);display:flex;align-items:center;gap:clamp(20px,4vw,56px);flex-wrap:wrap}
   .robot-break .bot-slot{width:clamp(170px,22vw,270px);flex:0 0 auto;animation:bot-bob 3.2s ease-in-out infinite}
-  .robot-break .bot-slot img{width:100%;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45))}
+  .robot-break .bot-slot video{display:block;width:100%;height:auto;filter:url(#blue-key) drop-shadow(0 18px 26px rgba(0,0,0,.45))}
   .robot-break h2{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:1;font-size:var(--fs-h3)}
   .robot-break h2 .serif-accent{color:#ffb59d}
   /* heading on two lines; paragraph measure (in em, so it scales with the text) set for two lines on desktop */
@@ -287,7 +278,7 @@
   .seats-note{margin-top:16px;font-weight:700;color:#ffb59d;font-size:var(--fs-sm)}
   .enroll-row{display:flex;align-items:flex-end;gap:6px;margin-top:34px}
   .enroll-row .enroll-big{margin-top:0}
-  .enroll-row .bot-point{width:clamp(96px,11vw,132px);flex:0 0 auto;margin-bottom:-6px;animation:bot-bob 3.4s ease-in-out infinite;pointer-events:none}
+  .enroll-row .bot-point{width:clamp(96px,11vw,132px);flex:0 0 auto;margin-bottom:-6px;animation:bot-bob 3.4s ease-in-out infinite;pointer-events:none;display:block;height:auto;filter:url(#blue-key) drop-shadow(0 12px 18px rgba(0,0,0,.4))}
 
   /* FAQ */
   .faq{padding-top:clamp(56px,6vw,96px)}
@@ -316,7 +307,7 @@
   .final{padding-left:0;padding-right:0}
   .final-panel{position:relative;text-align:center;color:#f7efe9;background:radial-gradient(120% 160% at 50% -20%,#7a1a1a 0%,var(--maroon) 45%,var(--ink) 100%);padding:clamp(56px,8vw,96px) var(--gutter) clamp(48px,6vw,76px)}
   .final-panel .bot-peek{position:absolute;top:-70px;right:clamp(8px,6vw,90px);width:clamp(120px,15vw,180px);animation:bot-bob 3.6s ease-in-out infinite;pointer-events:none}
-  .final-panel .bot-peek img{width:100%;filter:drop-shadow(0 16px 24px rgba(0,0,0,.45))}
+  .final-panel .bot-peek video{display:block;width:100%;height:auto;transform:scaleX(-1);filter:url(#blue-key) drop-shadow(0 16px 24px rgba(0,0,0,.45))}
   .final h2{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:.95;font-size:var(--fs-h1)}
   .final h2 .serif-accent{color:#ffb59d}
   .final p{margin:24px auto 0;max-width:720px;font-size:var(--fs-lead);font-weight:600;line-height:1.5;color:#e8d9d2}
@@ -334,7 +325,7 @@
   /* robot sits fully in the card: tracks inside the box, a little above its bottom edge */
   .enroll-popup .pop-bot-wrap{position:absolute;left:8px;bottom:calc(100% - 58px);width:150px;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 92%;transition:transform .35s cubic-bezier(.22,.8,.3,1)}
   .enroll-popup .pop-bot-wrap:focus-visible{outline:3px solid #ffb59d;outline-offset:4px;border-radius:18px}
-  .enroll-popup .pop-bot{display:block;width:100%;height:auto;transform-origin:50% 92%;animation:pop-bot-look 5.2s ease-in-out infinite;filter:drop-shadow(0 14px 20px rgba(40,15,5,.40))}
+  .enroll-popup .pop-bot{display:block;width:100%;height:auto;transform-origin:50% 92%;animation:pop-bot-look 5.2s ease-in-out infinite;filter:url(#blue-key) drop-shadow(0 14px 20px rgba(40,15,5,.40))}
   /* bob + tilt left, then right toward the ₹999, like it is looking around */
   @keyframes pop-bot-look{
     0%,100%{transform:translateY(0) rotate(0deg)}
@@ -436,7 +427,6 @@
     .hero-cta a{animation:none!important}
     .hero-cta .arrow{transition:none}
     html{scroll-behavior:auto}
-    [data-reveal]{opacity:1;transform:none;transition:none;animation:none}
     .marquee-track,.robot-break .bot-slot,.final-panel .bot-peek,.enroll-popup .pop-bot,.enroll-popup .pop-bot-wrap.hop .pop-bot,.nav-date .dot{animation:none}
     .nav,.nav-links a{transition:none}
     .enroll-popup{transition:none}
@@ -449,7 +439,6 @@
     .card:hover img{transform:none}
   }
   /* GSAP owns reveals when it loads; Lenis owns smooth scrolling */
-  html.gsap [data-reveal]{animation:none}
   html.lenis,html.lenis body{height:auto}
   html.lenis{scroll-behavior:auto}
   .lenis.lenis-stopped{overflow:hidden}
@@ -663,9 +652,11 @@
 
   <section class="robot-break" aria-label="The robot keeps working">
     <div class="inner">
-      <div class="bot-slot" data-reveal><img src="assets/robot-typing.webp" loading="lazy" decoding="async" alt="A cute boxy yellow robot with binocular eyes and tracked wheels, typing on a keyboard" /></div>
+      <div class="bot-slot" data-reveal><video class="bot-video" src="assets/bot.mp4" poster="assets/bot-poster.jpg" width="540" height="608" autoplay muted loop playsinline preload="metadata" aria-label="A friendly retro robot with a smiling screen face waving, its chest display reading Claude Workshop 27 Dec"></video></div>
+      <!-- blue-screen key: alpha = 4(R+G) - 4B + 1.5A (A keeps the empty filter margin clear), so pure blue goes clear and the robot (no strong blue) stays opaque -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="blue-key" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 4 -4 1.5 0"/></filter></svg>
       <div class="bot-copy" data-reveal style="--d:.08s">
-        <h2>The robots are here.<br><span class="serif-accent circled">Everything<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M170 9C128-1 52 0 20 17-4 30 10 52 74 56c62 4 118-4 120-26 1-17-36-25-88-24"/></svg></span> is getting automated.</h2>
+        <h2>The robots are here.<br><span class="serif-accent">Everything</span> is getting automated.</h2>
         <p>While you learn, the robot works: cutting reels, finishing Photoshop files, preparing client deliverables. This workshop teaches you to be the designer who directs the robot, not the one replaced by it.</p>
       </div>
     </div>
@@ -751,7 +742,7 @@
         <div class="price">₹999<small> only</small></div>
         <p class="price-note">Sunday, 27 December 2026 · 11 AM to evening · Full-day live practical masterclass. A one-day investment for a year-long speed advantage.</p>
         <div class="enroll-row">
-          <img class="bot-point" src="assets/robot-point.webp" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+          <video class="bot-point bot-video" src="assets/bot.mp4" poster="assets/bot-poster.jpg" width="540" height="608" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
           <a class="enroll-btn enroll-big" href="https://rzp.io/rzp/5mVC73af" target="_blank" rel="noopener">Enroll Now <svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
         </div>
         <p class="seats-note">Seats are limited. Enrollment closes as soon as the batch is full.</p>
@@ -801,8 +792,8 @@
 
   <section class="final wrap">
     <div class="final-panel">
-      <div class="bot-peek" aria-hidden="true"><img src="assets/robot-wave.webp" loading="lazy" decoding="async" alt="" /></div>
-      <h2>Ready to design<br><span class="serif-accent circled">10× faster?<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M170 9C128-1 52 0 20 17-4 30 10 52 74 56c62 4 118-4 120-26 1-17-36-25-88-24"/></svg></span></h2>
+      <div class="bot-peek" aria-hidden="true"><video class="bot-video" src="assets/bot.mp4" poster="assets/bot-poster.jpg" width="540" height="608" autoplay muted loop playsinline preload="metadata"></video></div>
+      <h2>Ready to design<br><span class="serif-accent">10× faster?</span></h2>
       <p>Sunday, 27 December. You relax, Claude does the work: one designer, an entire studio. Learn the system to earn more in less time.</p>
       <div class="countdown" aria-label="Workshop countdown">
         <div class="cell"><div class="num cd-d">–</div><div class="lab">Days</div></div>
@@ -821,7 +812,7 @@
   <div class="pop-box">
     <div class="pop-bot-wrap" id="popBot" role="button" tabindex="0" aria-label="Workshop robot: tap for a message">
       <div class="pop-bubble" id="popBubble">Beep! You relax, I do the work.</div>
-      <img class="pop-bot" src="assets/robot-point.webp" decoding="async" alt="" aria-hidden="true" />
+      <video class="pop-bot bot-video" src="assets/bot.mp4" poster="assets/bot-poster.jpg" width="540" height="608" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
     </div>
     <div class="pop-text">
       <div class="amt"><span class="cur">₹</span>999<small>only</small></div>
@@ -841,7 +832,7 @@
   (function () {
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     /* reduced motion: hold the hero video on its poster */
-    if (reduced) document.querySelectorAll('.hero-video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+    if (reduced) document.querySelectorAll('.hero-video, .bot-video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
 
     /* Countdown to Sunday, 27 December 2026, 11:00 AM IST (hero + final CTA) */
     var target = new Date('2026-12-27T11:00:00+05:30').getTime();
@@ -862,28 +853,16 @@
     tick();
     setInterval(tick, 1000);
 
-    /* Scroll reveal (CSS view-timeline where supported; IO fallback, content visible by default) */
-    var revealEls = document.querySelectorAll('[data-reveal]');
-    var viewTimeline = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
     var hasGsap = !!(window.gsap && window.ScrollTrigger);
     if (hasGsap && !reduced) {
       document.documentElement.classList.add('gsap');
       gsap.registerPlugin(ScrollTrigger);
       var heroReveal = document.querySelectorAll('.hero [data-reveal]');
-      var restReveal = Array.prototype.filter.call(revealEls, function (el) { return !el.closest('.hero'); });
 
       /* page intro: hero builds in, title rows rise from a mask */
       gsap.timeline({ defaults: { ease: 'power3.out' } })
         .from('.nav', { y: -40, opacity: 0, duration: .8 })
-        .from(heroReveal, { y: 40, opacity: 0, duration: 1, stagger: .09, clearProps: 'transform,opacity' }, .1)
-        .from('.hero-cta > *', { y: 30, opacity: 0, duration: .7, stagger: .08, clearProps: 'transform,opacity' }, .6);
-
-      /* everything else reveals as it scrolls in (clearProps so CSS hover transforms keep working) */
-      gsap.set(restReveal, { y: 50, opacity: 0 });
-      ScrollTrigger.batch(restReveal, {
-        start: 'top 88%', once: true,
-        onEnter: function (b) { gsap.to(b, { y: 0, opacity: 1, duration: .9, ease: 'power3.out', stagger: .1, clearProps: 'transform,opacity' }); }
-      });
+        .from(heroReveal, { y: 40, opacity: 0, duration: 1, stagger: .09, clearProps: 'transform,opacity' }, .1);
 
       /* scroll-scrubbed motion */
       if (document.querySelector('h1.hero-title img')) gsap.to('h1.hero-title img', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
@@ -913,19 +892,8 @@
           ScrollTrigger.create({ trigger: d, start: 'center 60%', toggleClass: { targets: d.closest('.tl-item'), className: 'is-on' } });
         });
       }
-      gsap.fromTo('.robot-break .bot-slot img', { x: -120, rotate: -12 }, { x: 0, rotate: 0, ease: 'none', scrollTrigger: { trigger: '.robot-break', start: 'top bottom', end: 'center center', scrub: 1 } });
+      gsap.fromTo('.robot-break .bot-slot video', { x: -120, rotate: -12 }, { x: 0, rotate: 0, ease: 'none', scrollTrigger: { trigger: '.robot-break', start: 'top bottom', end: 'center center', scrub: 1 } });
       gsap.fromTo('.robot-break', { clipPath: 'inset(6% 4% 6% 4% round 48px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: '.robot-break', start: 'top bottom', end: 'top 40%', scrub: true } });
-    } else if (reduced || viewTimeline || !('IntersectionObserver' in window)) {
-      revealEls.forEach(function (el) { el.classList.add('in'); });
-    } else {
-      document.documentElement.classList.add('js-reveal');
-      setTimeout(function () { revealEls.forEach(function (el) { el.classList.add('in'); }); }, 6000);
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-      revealEls.forEach(function (el) { io.observe(el); });
     }
 
     /* Scroll progress + header firms up once the page scrolls */
