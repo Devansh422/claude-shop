@@ -64,7 +64,7 @@
   .nav{margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(16px,2.6vw,36px);background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,250,246,.84));backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(23,24,28,.08);border-radius:999px;padding:10px 12px 10px 22px;box-shadow:0 14px 40px rgba(70,30,18,.12),inset 0 1px 0 rgba(255,255,255,.9);transition:box-shadow .3s ease,background .3s ease}
   .nav-shell.scrolled .nav{background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(255,250,246,.94));box-shadow:0 18px 48px rgba(70,30,18,.20),inset 0 1px 0 rgba(255,255,255,.95)}
   .logo{display:flex;align-items:center;gap:16px;min-width:0}
-  .logo-mark{font-family:var(--display);font-size:clamp(22px,calc(1.2vw + 8px),30px);line-height:.9;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+  .logo-mark{display:block;height:52px;width:auto;box-sizing:content-box;padding-left:14px}
   .logo-sub{display:flex;flex-direction:column;gap:3px;border-left:1.5px solid rgba(23,24,28,.16);padding-left:16px;line-height:1.15}
   .logo-sub img{display:block;height:46px;width:auto}
   .nav-links{justify-self:center;display:flex;align-items:center;gap:2px;background:rgba(23,24,28,.05);border:1px solid rgba(23,24,28,.05);border-radius:999px;padding:4px}
@@ -159,6 +159,7 @@
   .sec-head h2 .serif-accent{color:var(--red)}
   .sec-head .side{flex:0 1 560px;font-size:var(--fs-body);font-weight:500;line-height:1.5;color:var(--muted)}
   .black .sec-head .side{color:#cfc8c2}
+  .agenda .sec-head .side,.extra .sec-head .side,.pricing .sec-head .side{flex-basis:740px;text-wrap:balance}
   .sec-meta{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;border-top:2px solid currentColor;margin-top:clamp(28px,3vw,40px);padding-top:16px;font-size:var(--fs-sm);font-weight:700}
 
   /* TOPICS */
@@ -310,7 +311,7 @@
   .final-panel .bot-peek video{display:block;width:100%;height:auto;transform:scaleX(-1);filter:url(#blue-key) drop-shadow(0 16px 24px rgba(0,0,0,.45))}
   .final h2{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:.95;font-size:var(--fs-h1)}
   .final h2 .serif-accent{color:#ffb59d}
-  .final p{margin:24px auto 0;max-width:720px;font-size:var(--fs-lead);font-weight:600;line-height:1.5;color:#e8d9d2}
+  .final p{margin:24px auto 0;max-width:880px;text-wrap:balance;font-size:var(--fs-lead);font-weight:600;line-height:1.5;color:#e8d9d2}
   .final .countdown .cell{background:rgba(247,239,233,.1);border:1.5px solid rgba(247,239,233,.22)}
   .final .enroll-big{color:#fff;border-color:#ffb59d;font-size:var(--fs-btn);padding:20px 54px}
 
@@ -344,7 +345,7 @@
   /* Badrock has no rupee sign: set it in the body face, sized to the digits' cap height */
   .enroll-popup .amt .cur{font-family:var(--body);font-weight:700;font-size:.62em;align-self:flex-start;margin-top:.02em}
   .enroll-popup .amt small{margin-left:8px;font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:.02em;color:#a9a19b}
-  .enroll-popup .when{margin-top:6px;white-space:nowrap;font-size:13px;font-weight:600;color:#cfc8c2;line-height:1.35}
+  .enroll-popup .when{margin:0 0 10px;padding-bottom:9px;border-bottom:1px solid rgba(255,255,255,.14);white-space:nowrap;font-size:13px;font-weight:600;color:#cfc8c2;line-height:1.35}
   .enroll-popup a.pop-enroll{margin-left:auto;flex:0 0 auto;background:transparent;color:#fff;border:2.5px solid #ffb59d;white-space:nowrap;font-family:var(--body);font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:14px;padding:11px 22px;border-radius:999px;min-height:46px;display:inline-flex;align-items:center}
   .enroll-popup .pop-close{position:absolute;top:-12px;right:-6px;width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(247,239,233,.35);background:#2a2b31;color:#f7efe9;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 20px rgba(30,10,5,.35);transition:background .2s ease,transform .15s ease;z-index:3}
   .enroll-popup .pop-close:hover{background:var(--red)}
@@ -369,7 +370,7 @@
     .enroll-popup .pop-bubble{left:52px;bottom:calc(100% - 2px);max-width:180px;font-size:13px;padding:10px 13px}
     .enroll-popup .amt{font-size:32px;margin-top:0}
     .enroll-popup .when-more{display:none}
-    .enroll-popup .when{font-size:11px;margin-top:4px;white-space:nowrap}
+    .enroll-popup .when{font-size:11px;margin-bottom:7px;padding-bottom:6px;white-space:nowrap}
         .enroll-popup a.pop-enroll{font-size:12.5px;padding:10px 14px;min-height:48px}
     .tl-rail{left:17px}
     .tl-item{grid-template-columns:34px 1fr;grid-template-areas:"dot left" ". right";column-gap:12px}
@@ -392,7 +393,7 @@
     :root{--gutter:max(20px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
     /* nav: same 8px inset on every side; logo text sits 12px further in so it clears the pill's curve */
     .nav{display:flex;justify-content:space-between;padding:8px}
-    .logo-mark{padding-left:12px}
+    .logo-mark{padding-left:16px}
     .hero-top{flex-direction:column;align-items:flex-start;gap:10px}
     .hero-top img{height:auto;width:100%;max-width:400px}
     /* both countdowns: four equal boxes on one row */
@@ -460,7 +461,7 @@
 <div class="nav-shell">
   <nav class="nav">
     <a class="logo" href="#top" aria-label="Design With Vibhu x Claude Workshop">
-      <span class="logo-mark">Design With Vibhu</span>
+      <img class="logo-mark" src="assets/dwv-logo.png" width="127" height="128" alt="Design With Vibhu" />
       <span class="logo-sub"><img src="assets/nav-logo.webp" width="360" height="118" alt="Claude + Photoshop workshop" /></span>
     </a>
     <div class="nav-links">
@@ -815,8 +816,8 @@
       <video class="pop-bot bot-video" src="assets/bot.mp4" poster="assets/bot-poster.jpg" width="540" height="608" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
     </div>
     <div class="pop-text">
-      <div class="amt"><span class="cur">₹</span>999<small>only</small></div>
       <div class="when">Sun 27 Dec · 11 AM<span class="when-more"> · Full-day live masterclass</span></div>
+      <div class="amt"><span class="cur">₹</span>999<small>only</small></div>
     </div>
     <a class="enroll-btn pop-enroll" href="https://rzp.io/rzp/5mVC73af" target="_blank" rel="noopener">Enroll Now</a>
     <button class="pop-close" id="popClose" type="button" aria-label="Dismiss enroll box">&times;</button>
