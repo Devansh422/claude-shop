@@ -97,7 +97,7 @@
   .hero-banner{position:relative;margin:0;line-height:0;border-radius:var(--radius);overflow:hidden}
   .hero-banner img{display:block;width:100%;height:auto}
   .frame{overflow:hidden}
-  .frame img{width:100%;height:118%;object-fit:cover;will-change:transform}
+  .frame img{display:block;width:100%;height:auto}
   .hero-cta{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,36px);flex-wrap:nowrap;padding:clamp(30px,4vw,48px) 0 0;text-align:center}
   .hero-cta a{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-transform:uppercase;font-size:var(--fs-h3);line-height:1;padding:8px 4px;white-space:nowrap}
   /* arrow points at whichever link is active: left to Enroll by default, swings right to View Topics */
@@ -157,13 +157,12 @@
   /* TOPICS */
   .black{background:var(--ink);color:#f7efe9;margin:clamp(30px,4vw,56px) 0 0;padding:clamp(52px,7vw,96px) 0 clamp(52px,7vw,88px)}
   .feature-img{margin-top:clamp(28px,4vw,44px);border-radius:var(--radius);overflow:hidden}
-  .feature-img .frame{aspect-ratio:16/9}
-  .frame picture{display:block;height:100%}
+  .frame picture{display:block}
   .cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px;align-items:stretch}
   .card{background:#fff;color:var(--ink);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(247,239,233,.14);box-shadow:0 22px 50px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.22,.8,.3,1),box-shadow .35s ease}
   .card:hover{transform:translateY(-6px);box-shadow:0 32px 64px rgba(0,0,0,.45)}
   .card .imgwrap{overflow:hidden}
-  .card img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform 1s cubic-bezier(.22,.8,.3,1)}
+  .card img{display:block;width:100%;height:auto;transition:transform 1s cubic-bezier(.22,.8,.3,1)}
   .card:hover img{transform:scale(1.06)}
   .card-body{position:relative;padding:clamp(24px,2.2vw,36px);display:flex;flex-direction:column;gap:12px;flex:1}
   /* number sits above the title as a small red label; title gets the big size */
@@ -252,8 +251,6 @@
   .mentor-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);margin-top:44px;align-items:center}
   .mentor-grid>*,.cards>*,.price-card>*{min-width:0}
   .mentor-img{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
-  .mentor-img .frame{aspect-ratio:4/3}
-  .mentor-img img{object-position:56% 28%}
   .mentor-copy h3{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-transform:uppercase;font-size:var(--fs-h2);line-height:1}
   .mentor-copy p{margin-top:20px;font-size:var(--fs-body);line-height:1.6;color:#3d3b38;font-weight:500}
   .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
@@ -393,7 +390,6 @@
   @media (max-width:640px){
     :root{--gutter:max(20px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
     .hero-sub{font-size:15px;line-height:1.5}
-    .feature-img .frame{aspect-ratio:3/4}
     .countdown-note{white-space:nowrap;font-size:min(13px,calc((100vw - 2 * var(--gutter)) / 32))}
     .sec-head .side{font-size:13px;line-height:1.5}
     .card p{font-size:13px}
@@ -907,10 +903,6 @@
         .from(heroReveal, { y: 40, opacity: 0, duration: 1, stagger: .09, clearProps: 'transform,opacity' }, .1);
 
       /* scroll-scrubbed motion */
-      /* photo parallax: the photo (18% taller than its frame) drifts slower than the page */
-      gsap.utils.toArray('.frame img').forEach(function (img) {
-        gsap.fromTo(img, { yPercent: -15 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
-      });
       gsap.utils.toArray('.circled').forEach(function (el) {
         ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: function () { gsap.delayedCall(el.closest('.hero') ? 1 : 0, function () { el.classList.add('is-drawn'); }); } });
       });
