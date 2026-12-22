@@ -21,6 +21,8 @@
 -->
 <style>
   @font-face{font-family:"Base";src:url("assets/base.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+  /* same variable file at wght 700, under its own name so the rest of the page stays regular */
+  @font-face{font-family:"Base Bold";src:url("assets/base.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
   /* Base is used at regular only: bold rules fall back to 400 instead of a faux bold */
   html{font-synthesis-weight:none}
   @font-face{font-family:"Badrock";src:url("assets/BADROCK.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -133,10 +135,10 @@
   .robot-break .circled path,.final .circled path{stroke-width:3.2}
   .robot-break .circled{margin-left:0}
   @keyframes draw-oval{to{stroke-dashoffset:0}}
-  .hero-sub .serif-accent{color:var(--red)}
+  .hero-sub .serif-accent{color:var(--red);font-family:"Base Bold",var(--body);font-weight:700}
   .countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:38px}
   .countdown .cell{background:var(--ink);color:#fff;border-radius:18px;min-width:92px;padding:16px 10px 12px;text-align:center}
-  .countdown .num{font-family:var(--display);font-weight:400;letter-spacing:.02em;font-size:var(--fs-h3);line-height:1}
+  .countdown .num{font-family:var(--display);font-weight:400;letter-spacing:.02em;font-size:calc(var(--fs-h3) * 1.4);line-height:1}
   .countdown .lab{font-size:var(--fs-xs);font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#ffb59d;margin-top:6px}
   /* hero: box row and note share one width (the note's), boxes stretch to fill it */
   .countdown-wrap{width:fit-content;max-width:100%;margin:38px auto 0}
@@ -420,7 +422,7 @@
     .robot-break .inner{text-align:center}
     .hero-cta .arrow{font-size:clamp(16px,1.111vw,21.3px)}
     .countdown .cell{min-width:74px}
-    .countdown .num{font-size:44px}
+    .countdown .num{font-size:60px}
     .final .enroll-big,.price-card .enroll-big{padding:14px 28px;font-size:30px}
   }
   @media (prefers-reduced-motion:reduce){
