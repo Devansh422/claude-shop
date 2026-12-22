@@ -71,9 +71,7 @@
   .logo{display:flex;align-items:center;gap:16px;min-width:0}
   .logo-mark{font-family:var(--display);font-size:clamp(22px,calc(1.2vw + 8px),30px);line-height:.9;text-transform:uppercase;color:var(--ink);white-space:nowrap}
   .logo-sub{display:flex;flex-direction:column;gap:3px;border-left:1.5px solid rgba(23,24,28,.16);padding-left:16px;line-height:1.15}
-  .logo-sub strong{font-weight:800;font-size:var(--fs-sm);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
-  .logo-sub strong i{font-style:normal;color:var(--red)}
-  .logo-sub small{font-weight:600;font-size:var(--fs-xs);letter-spacing:.02em;color:var(--muted);white-space:nowrap}
+  .logo-sub img{display:block;height:46px;width:auto}
   .nav-links{justify-self:center;display:flex;align-items:center;gap:2px;background:rgba(23,24,28,.05);border:1px solid rgba(23,24,28,.05);border-radius:999px;padding:4px}
   .nav-links a{font-weight:600;font-size:var(--fs-sm);color:#3d3b38;padding:9px 17px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap;transition:background .2s ease,color .2s ease,box-shadow .2s ease}
   .nav-links a:hover{background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(70,30,18,.12)}
@@ -99,17 +97,14 @@
   .hero{position:relative;padding-top:clamp(44px,6vw,84px)}
   .hero::before{content:"";position:absolute;top:-40px;left:-10%;width:75%;height:560px;pointer-events:none;background:radial-gradient(closest-side,rgba(255,90,31,.28),rgba(244,63,78,.14) 55%,transparent 75%);filter:blur(10px)}
   .hero>*{position:relative}
-  .hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,36px)}
-  .hero-kicker{display:flex;align-items:center;gap:14px;font-weight:700;font-size:var(--fs-lead);line-height:1.25}
-  .hero-kicker .badge svg{display:block}
-  .hero-kicker .badge{line-height:0;width:52px;height:52px;flex:0 0 52px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;color:var(--red);font-size:var(--fs-lead);animation:spin-slow 14s linear infinite}
-  @keyframes spin-slow{to{transform:rotate(360deg)}}
-  .hero-kicker em{font-style:normal;color:var(--red)}
-  .hero-proof{display:flex;align-items:center;gap:14px;font-weight:700;font-size:var(--fs-lead);line-height:1.25}
-  .hero-proof .big{font-family:var(--display);font-weight:400;letter-spacing:.01em;font-size:calc(var(--fs-lead) * 2.786);line-height:.7;color:var(--ink)}
-  /* trim both boxes to cap-top..baseline so they centre exactly; number cap (.7em) = 1.25 line + .7 cap of the text */
-  .hero-proof .big,.hero-proof .proof-text{text-box:trim-both cap alphabetic}
+  .hero-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,36px)}
+  .hero-top img{display:block;height:72px;width:auto;max-width:100%}
   h1.hero-title{margin:0;line-height:0}
+  .hero-banner{position:relative;margin:0;line-height:0;border-radius:var(--radius);overflow:hidden}
+  .hero-banner img{display:block;width:100%;height:auto}
+  /* clickable hotspot over the ENROLL NOW button painted into the banner */
+  .hero-banner-enroll{position:absolute;left:84.3%;top:86.5%;width:11%;height:4%;border-radius:4px}
+  .hero-banner-enroll:focus-visible{outline:3px solid rgba(244,63,78,.7);outline-offset:3px}
   h1.hero-title img{display:block;width:100%;height:auto}
   .hero-strip{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:2px solid var(--ink);margin-top:clamp(18px,2.6vw,30px);padding-top:16px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.02em;text-transform:uppercase;font-size:var(--fs-lead)}
   .hero-strip b{color:var(--red);font-weight:800}
@@ -370,7 +365,6 @@
   }
   @media (max-width:1080px){
     .nav-links a.hide-md{display:none}
-    .logo-sub small{display:none}
   }
   @media (max-width:900px){
     .cards{grid-template-columns:1fr}
@@ -393,7 +387,6 @@
     .tl-time{justify-content:flex-start}
     .tl-right{grid-area:right;padding-top:10px}
     .card-body{grid-template-columns:1fr;gap:12px}
-    .hero-proof{display:none}
     .stats{grid-template-columns:repeat(3,1fr);gap:10px}
     .stat{padding:16px 12px}
     .stat{overflow-wrap:normal}
@@ -405,11 +398,12 @@
     .nav-date{padding:10px 16px;font-size:clamp(12.5px,0.868vw,16.7px);gap:8px}
   }
   @media (max-width:640px){
+    :root{--gutter:max(20px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
     /* nav: same 8px inset on every side; logo text sits 12px further in so it clears the pill's curve */
     .nav{display:flex;justify-content:space-between;padding:8px}
     .logo-mark{padding-left:12px}
-    .hero-kicker{font-size:15px;gap:12px}
-    .hero-kicker .badge{width:40px;height:40px;flex-basis:40px}
+    .hero-top{flex-direction:column;align-items:flex-start;gap:10px}
+    .hero-top img{height:auto;width:100%;max-width:400px}
     /* both countdowns: four equal boxes on one row */
     .countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
     .countdown .cell{min-width:0;padding:14px 6px 10px}
@@ -443,7 +437,7 @@
     .hero-cta .arrow{transition:none}
     html{scroll-behavior:auto}
     [data-reveal]{opacity:1;transform:none;transition:none;animation:none}
-    .marquee-track,.hero-kicker .badge,.robot-break .bot-slot,.final-panel .bot-peek,.enroll-popup .pop-bot,.enroll-popup .pop-bot-wrap.hop .pop-bot,.nav-date .dot{animation:none}
+    .marquee-track,.robot-break .bot-slot,.final-panel .bot-peek,.enroll-popup .pop-bot,.enroll-popup .pop-bot-wrap.hop .pop-bot,.nav-date .dot{animation:none}
     .nav,.nav-links a{transition:none}
     .enroll-popup{transition:none}
     .card,.extra-item,.stat,.card img,.enroll-popup .pop-bot-wrap,.enroll-popup .pop-bubble{transition:none}
@@ -478,7 +472,7 @@
   <nav class="nav">
     <a class="logo" href="#top" aria-label="Design With Vibhu x Claude Workshop">
       <span class="logo-mark">Design With Vibhu</span>
-      <span class="logo-sub"><strong><i>&times;</i> Claude Workshop</strong><small>Full-Day Live Masterclass</small></span>
+      <span class="logo-sub"><img src="assets/nav-logo.webp" width="360" height="118" alt="Claude + Photoshop workshop" /></span>
     </a>
     <div class="nav-links">
       <a href="#topics">Topics</a>
@@ -497,15 +491,15 @@
 <main id="top">
 
   <header class="hero wrap">
+    <!-- banner stands in for the hero top, title, strip and video; unwrap the <template> to bring them back -->
+    <h1 class="hero-banner" data-reveal>
+      <img src="assets/hero-banner-1440.webp" srcset="assets/hero-banner-1440.webp 1440w, assets/hero-banner-2880.webp 2880w" sizes="(min-width:1920px) 1856px, calc(100vw - 2 * var(--gutter))" width="2880" height="1620" fetchpriority="high" decoding="async" alt="Claude + Photoshop: You relax, AI does it all. Full-day practical AI workshop with Vibhu Trivedi, trusted by 5000+ students (4.9 from 1.2K+ reviews). Photoshop with AI, reels and branding, live and hands-on. Sunday 27 Dec 2026, 11:00 AM. Less time, more clients, more income. Rs 999 only." />
+      <a class="hero-banner-enroll" href="https://rzp.io/rzp/5mVC73af" target="_blank" rel="noopener" aria-label="Enroll now"></a>
+    </h1>
+    <template>
     <div class="hero-top" data-reveal>
-      <div class="hero-kicker">
-        <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></span>
-        <span>You relax, <em>Claude</em> does the work<br>Full-Day Practical AI Workshop</span>
-      </div>
-      <div class="hero-proof">
-        <span class="big">5,000+</span>
-        <span class="proof-text">Students Already Trained<br>by Vibhu Trivedi · @designwithvibhu</span>
-      </div>
+      <img src="assets/hero-affordable.png" width="467" height="72" alt="India's most affordable and complete graphic design program" />
+      <img src="assets/hero-enrolled.png" width="482" height="72" alt="5K+ students already enrolled, rated 4.9 from 1.2K+ reviews" />
     </div>
 
     <h1 class="hero-title" data-reveal>
@@ -521,6 +515,7 @@
     <figure class="hero-img" data-reveal>
       <div class="frame"><video class="hero-video" src="hero-bg.mp4" poster="assets/hero-bg-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Vibhu Trivedi sitting on a stool and shrugging while retro robots do office work around him, under a Claude + Photoshop sign"></video></div>
     </figure>
+    </template>
 
     <div class="hero-cta">
       <a class="enroll-btn" href="https://rzp.io/rzp/5mVC73af" target="_blank" rel="noopener">Enroll Now</a>
@@ -882,7 +877,6 @@
       gsap.timeline({ defaults: { ease: 'power3.out' } })
         .from('.nav', { y: -40, opacity: 0, duration: .8 })
         .from(heroReveal, { y: 40, opacity: 0, duration: 1, stagger: .09, clearProps: 'transform,opacity' }, .1)
-        .from('h1.hero-title img', { y: 60, scale: .96, opacity: 0, duration: 1.2, ease: 'expo.out' }, .2)
         .from('.hero-cta > *', { y: 30, opacity: 0, duration: .7, stagger: .08, clearProps: 'transform,opacity' }, .6);
 
       /* everything else reveals as it scrolls in (clearProps so CSS hover transforms keep working) */
@@ -893,7 +887,7 @@
       });
 
       /* scroll-scrubbed motion */
-      gsap.to('h1.hero-title img', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      if (document.querySelector('h1.hero-title img')) gsap.to('h1.hero-title img', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
       /* photo parallax: the photo (18% taller than its frame) drifts slower than the page */
       gsap.utils.toArray('.frame img').forEach(function (img) {
         gsap.fromTo(img, { yPercent: -15 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
